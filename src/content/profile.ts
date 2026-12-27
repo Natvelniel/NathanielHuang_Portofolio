@@ -17,26 +17,41 @@ export const profile = {
       step: "01",
       label: "Curious",
       note: "Start from an honest question about how a system or problem works.",
+      practice:
+        "Questioning why private CV workflows push job seekers into cloud trackers instead of local-first tools.",
+      anchor: "Vecta · Problem Framing",
     },
     {
       step: "02",
       label: "Explore",
       note: "Read across domains, test assumptions, and inspect tools directly.",
+      practice:
+        "Inspecting native Rust scrapers, taxonomy files, and 6 portal adapters directly from source code.",
+      anchor: "6 Rust Portals · 23 Domains",
     },
     {
       step: "03",
       label: "Understand",
       note: "Separate verified mechanics from surface appearance.",
+      practice:
+        "Auditing SQLite WAL schemas, Supabase RLS rules, and offline INT8 embedding tradeoffs before scaling.",
+      anchor: "SQLite WAL · Supabase RLS",
     },
     {
       step: "04",
       label: "Build",
       note: "Turn structured understanding into durable, usable software.",
+      practice:
+        "Shipping end-to-end systems—desktop releases, Android APK builds, and a live QRIS coffee storefront.",
+      anchor: "Vecta v0.5.2 · Patawi Live",
     },
     {
       step: "05",
       label: "Grow",
       note: "Document tradeoffs, audit reality, and keep learning in public.",
+      practice:
+        "Keeping honest documentation, formal certifications, and iterative revisions grounded in real usage.",
+      anchor: "Microsoft C# · Gemini Academy",
     },
   ],
   aboutParagraphs: [

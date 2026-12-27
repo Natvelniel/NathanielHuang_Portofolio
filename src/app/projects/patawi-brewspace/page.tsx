@@ -4,6 +4,7 @@ import { patawiCaseStudy, vectaCaseStudy, type FeatureStatus } from "@/content/p
 import { CaseStudyNav } from "@/components/projects/CaseStudyNav";
 import { CaseStudyMotionScope } from "@/components/ui/MotionProvider";
 import { TransitionLink } from "@/components/ui/RouteTransitionProvider";
+import { CornerMarks } from "@/components/ui/CornerMarks";
 
 export const metadata: Metadata = {
   title: "Patawi BrewSpace Case Study",
@@ -32,12 +33,13 @@ const sections = [
 export default function PatawiCaseStudyPage() {
   return (
     <CaseStudyMotionScope>
-      <section className="surface-basalt pt-[112px] pb-20 sm:pt-[128px] sm:pb-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      <section className="relative overflow-hidden bg-[#2c1810] text-[#eef0ec] pt-[112px] pb-20 sm:pt-[128px] sm:pb-24">
+        <CornerMarks tone="espresso" insetClass="inset-x-6 top-[84px] bottom-6 hidden sm:block" />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <TransitionLink
             href="/#works"
             transitionLabel="The Curious Builder"
-            className="btn-press inline-flex min-h-[44px] items-center gap-2 text-sm text-[#b2b8b3] hover:text-[#8ad4bc]"
+            className="btn-press inline-flex min-h-[44px] items-center gap-2 text-sm text-[#e0c6ad] hover:text-[#f3cba5]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Selected Works</span>
@@ -47,7 +49,7 @@ export default function PatawiCaseStudyPage() {
             <div className="lg:col-span-7">
               <div
                 data-hero-reveal
-                className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#8ad4bc]"
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#f3cba5]"
               >
                 <span>{patawiCaseStudy.category}</span>
                 <span aria-hidden="true" className="text-[#8f9891]">
@@ -76,7 +78,7 @@ export default function PatawiCaseStudyPage() {
                   href={patawiCaseStudy.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-press inline-flex min-h-[48px] items-center gap-2 bg-[#eef0ec] px-6 py-3 text-[15px] font-semibold text-[#101312] hover:bg-[#8ad4bc]"
+                  className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-[9px] bg-[#f3cba5] px-6 py-3 text-[15px] font-semibold text-[#2c1810] hover:bg-[#eef0ec]"
                 >
                   <span>Visit Live App</span>
                   <ArrowUpRight className="btn-arrow-up h-4 w-4" aria-hidden="true" />
@@ -111,7 +113,7 @@ export default function PatawiCaseStudyPage() {
         </div>
       </section>
 
-      <section className="surface-silver py-20 sm:py-28">
+      <section className="surface-silver sheet-seam-light relative z-10 py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <CaseStudyNav
@@ -156,12 +158,12 @@ export default function PatawiCaseStudyPage() {
                     <figure key={photo.src}>
                       <div
                         data-shutter-reveal
-                        className="aspect-square overflow-hidden bg-[#101312]"
+                        className="aspect-square overflow-hidden rounded-[14px] bg-[#1e120d]"
                       >
                         <img
                           src={photo.src}
                           alt={photo.alt}
-                          className="h-full w-full object-cover object-center transition-transform duration-[480ms] ease-out hover:scale-[1.06]"
+                          className="h-full w-full object-cover object-top transition-transform duration-[420ms] ease-out hover:scale-[1.04]"
                         />
                       </div>
                       <figcaption className="mt-3 text-[13px] leading-relaxed text-[#444c47]">
@@ -201,7 +203,7 @@ export default function PatawiCaseStudyPage() {
                           </p>
                         </div>
                         <span
-                          className={`inline-flex shrink-0 items-center px-2.5 py-1 text-[12px] font-semibold ${statusStyle[feature.status]}`}
+                          className={`inline-flex shrink-0 items-center rounded-[7px] px-2.5 py-1 text-[12px] font-semibold ${statusStyle[feature.status]}`}
                         >
                           {feature.status}
                         </span>
@@ -274,7 +276,7 @@ export default function PatawiCaseStudyPage() {
                 <TransitionLink
                   href={`/projects/${vectaCaseStudy.slug}`}
                   transitionLabel={vectaCaseStudy.title}
-                  className="btn-press inline-flex min-h-[48px] items-center gap-2.5 bg-[#101312] px-6 py-3 text-[15px] font-semibold text-[#eef0ec] hover:bg-[#1c5e4e]"
+                  className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[9px] bg-[#101312] px-6 py-3 text-[15px] font-semibold text-[#eef0ec] hover:bg-[#2c1810]"
                 >
                   <span>Next: {vectaCaseStudy.title}</span>
                   <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />

@@ -13,6 +13,7 @@ import {
 import Link, { type LinkProps } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
+import { useSmoothScroll } from "@/components/ui/SmoothScrollProvider";
 
 interface TransitionContextValue {
   navigateWithCurtain: (href: string, label?: string) => void;
@@ -36,6 +37,7 @@ function normalizePath(value: string) {
 export function RouteTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { scrollToTopImmediate } = useSmoothScroll();
   const accentRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
@@ -89,11 +91,11 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
     const current = normalizePath(pathname);
     const target = normalizePath(pendingTargetRef.current);
     if (current === target) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      scrollToTopImmediate();
       const timer = window.setTimeout(revealCurtain, 20);
       return () => window.clearTimeout(timer);
     }
-  }, [pathname, revealCurtain]);
+  }, [pathname, revealCurtain, scrollToTopImmediate]);
 
   // Safety timeout so curtain never traps the screen if a navigation stalls
   useEffect(() => {

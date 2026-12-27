@@ -1,53 +1,34 @@
 # DESIGN.md — The Curious Builder
 
-> Built visual system record for **The Curious Builder** (`d:\Project\Porto`), Option 1: **Screening Room & Silver Monograph**.
+> Built visual system record for **The Curious Builder** (`d:\Project\Porto`), Option 1: **Screening Room & Silver Monograph** (Full Cinematic Monograph + Liquid Smooth Scroll edition).
 
-## Polarity & Surface Rhythm
+## Polarity & Atmosphere Rhythm
 
-Dual-polarity alternating chapters separate atmospheric focal showcases from quiet reading plates:
-
-- **Basalt Screening Room (`#101312`, elevated `#171c1a`)** — Hero, Selected Works, Beyond Code, Contact, Footer.
-- **Cool Silver Rag Paper (`#eef0ec`)** — About & Exploration, Expertise, Certifications, Case Study deep-dives.
-- **Stone Silver (`#e1e5df`)** — Experience & Leadership timeline and informational notices inside light chapters.
-
-## Color Tokens (`src/app/globals.css`)
-
-| CSS Variable | Hex / Value | Usage |
-|---|---|---|
-| `--surface-basalt` | `#101312` | Primary dark chapter surface |
-| `--surface-basalt-elevated` | `#171c1a` | Architecture frame & hover lift |
-| `--ink-on-dark` | `#eef0ec` | Primary text on basalt (`16.2:1`) |
-| `--ink-on-dark-muted` | `#b2b8b3` | Secondary prose on basalt (`9.4:1`) |
-| `--ink-on-dark-subtle` | `#8f9891` | Tertiary labels on basalt (`6.1:1`) |
-| `--accent-on-dark` | `#8ad4bc` | Active step, links, focus ring on basalt (`11.1:1`) |
-| `--rule-on-dark` | `rgba(238, 240, 236, 0.14)` | Hairlines on basalt |
-| `--surface-silver` | `#eef0ec` | Primary light essay surface |
-| `--surface-silver-muted` | `#e1e5df` | Secondary light tonal band |
-| `--ink-on-light` | `#101312` | Primary text on silver (`16.2:1`) |
-| `--ink-on-light-muted` | `#444c47` | Secondary prose on silver (`7.9:1`) |
-| `--accent-on-light` | `#1c5e4e` | Active marks, links, focus ring on silver (`6.7:1`) |
-| `--rule-on-light` | `rgba(16, 19, 18, 0.16)` | Hairlines on silver |
+- **Hero Screening Room (`.hero-atmosphere`)** — Basalt `#101312` with soft radial verdigris/silver ambient light and a 4-beat `gsap.timeline` opening (veil lift, headline mask rise + serif tracking bloom, rule/identity/CTAs, chrome + ticks); Hero recedes gently on scroll (`scale: 0.91`, `yPercent: 12`, `opacity: 0.35`) as the elevated silver `About` sheet slides over it (`.sheet-elevated`).
+- **Cool Silver Rag Paper (`#eef0ec`)** — About & Exploration (word-by-word illumination essay + desktop sticky `280vh` horizontal `01 Curious → 05 Grow` story with paper monolith active cards, vertical fallback `< 1024px`), Expertise (interactive project cross-highlight), Certifications, Case Study deep-dives.
+- **Opposing Two-Row Interlude (`CuriosityInterlude`)** — Basalt band with counter-moving velocity-skewed typographic rails continuously scrubbed on scroll.
+- **Selected Works Horizontal Exhibition** — Desktop sticky `240vh` horizontal track (`w-[200vw]`, `xPercent: -50`) with bold continuous scrubbed background shift from deep botanical slate-teal **`#091c1a` (`Vecta`)** to roasted espresso **`#2c1810` (`Patawi BrewSpace`, `#f3cba5` crema accent)**, per-slide ambient typography, `object-cover object-top` packaging showcase, and clean stacked fallback `< 1024px`.
+- **Stone Silver (`#e1e5df`)** — Experience & Leadership timeline with scrubbed spine, active milestone dots, and sweeping hover rows.
+- **Beyond Code & Contact** — Basalt `#101312` with ambient drifting typography, aperture entry, WAI-ARIA tabs, and magnetic closing CTA.
 
 ## Typography
 
-Loaded via `next/font/google` in `src/app/layout.tsx`:
+- **Display & Body:** `Schibsted Grotesk` (`400`–`800`).
+- **Literary Soul Accent (`.serif-soul`):** `Instrument Serif` (`400`, italic) — reserved sparingly for poetic keywords and reflective questions.
+- **Technical Metadata Only:** `JetBrains Mono` (`400`, `500`) — indices, release tags (`v0.5.2`), certificate IDs (`GGLM26090251`), source paths.
 
-- **Display & Body:** `Schibsted Grotesk` (`400`, `500`, `600`, `700`, `800`), tracking `-0.04em` max on display, balanced headings, `65ch` prose measure.
-- **Technical Metadata Only:** `JetBrains Mono` (`400`, `500`) — strictly for indices (`01`–`05`), release tags (`v0.5.2`), certificate IDs (`GGLM26090251`), and source file paths.
+## Motion & Interaction Engine
 
-## Motion Grammar
-
-- Engine: `gsap` + `ScrollTrigger` scoped inside `gsap.matchMedia()` in `src/components/ui/MotionProvider.tsx` (`HomeMotionScope` and `CaseStudyMotionScope`).
-- Route Transitions: Dual-layer verdigris + basalt curtain wipe (`RouteTransitionProvider` + `TransitionLink`) on navigation between `/`, `/projects/vecta/`, and `/projects/patawi-brewspace/` with instant scroll reset to `y = 0`.
-- Live Scroll Feedback: GPU `scaleX` reading-progress rail under the fixed header, scrubbed Hero plate parallax depth, counter-directional parallax on the Patawi BrewSpace packaging trio, and scrubbed vertical timeline spine with active milestone dots.
-- Choreographed Reveals: Masked kinetic headline line slides (`yPercent: 108 → 0`), shutter `clip-path` image wipes, left-to-right hairline draws (`scaleX`), sequential Vecta architecture node reveals, and staggered children lists. Non-hero scroll triggers fire via `onEnter` so direct jumps and static captures keep content visible.
-- Interactive Micro-Interactions: `0.96` exact tactile press scale (`.btn-press`), sweeping underlines, expertise row nudge/wipe, animated mobile drawer + icon cross-fade, animated Copy/Copied icon swap, and GSAP blur/translate cross-fade on *Beyond Code* tabs.
-- `prefers-reduced-motion: reduce` disables parallax, clip-path wipes, scrubbed spines, and curtain travel, falling back to concise opacity transitions.
+- **Unified Geometry Tokens:** `--radius-frame: 14px` for monograph panels, reading stages, media plates, and floating navbar; `--radius-control: 9px` for primary CTAs, filters, tabs, and verification controls; pills reserved strictly for small chips/theme tags.
+- **Section Depth & Seam Layering:** Elevated silver sheets (`.sheet-elevated`, `.sheet-seam-light`), tonal inset separator (`.sheet-seam-tonal` separating `Expertise` from `Experience`), dark ambient lighting (`.dark-atmosphere-left` / `.dark-atmosphere-right` + `.sheet-seam-dark`), and `.interlude-bridge` transitioning basalt `#101312` smoothly toward `#091c1a`.
+- **Brand Mark:** Bespoke geometric `N` + keystone spark (`BrandMark.tsx`, matched 1:1 with `src/app/icon.svg`).
+- **Smooth Scroll:** `lenis` (`lerp: 0.052`, `smoothWheel: true`, `syncTouch: false`) synchronized to `gsap.ticker` + `ScrollTrigger.update` in `SmoothScrollProvider`, exposing `scrollToY()` so horizontal stage/project jump buttons move cleanly with Lenis in both directions. Disabled under `prefers-reduced-motion: reduce`.
+- **Adaptive Floating Navigation:** Deterministic `getBoundingClientRect()` scroll-spy + theme-matched frosted bar (`light` `#f6f7f3`, `teal` `#0a211e` Vecta, `espresso` `#2c1810` Patawi, `dark` `#101312`), sliding active indicator pill, live chapter badge, fused reading progress rail, and full-height numbered mobile drawer.
+- **3-Speed Depth:** Ambient drifting words (`Layer 0`), opposing `[data-column-drift]` columns + Patawi counter-parallax + Hero pointer tilt/sheen (`Layer 1`), crisp interactive foreground (`Layer 2`).
+- **Text & Data Choreography:** Split-line masked headings (`[data-split-line]`), word-by-word scrubbed reading illumination (`[data-read-illuminate]`), verified `CountUpNumber` metrics (`23`, `917`, `238`, `6`, `14`, `3`, `26`).
+- **Tactile Hover Craft:** Magnetic buttons (`[data-magnetic]`, fine-pointer desktop only), dual-text `RollingText` links, `Expertise` filter + hover cross-highlighting (`Vecta` / `Patawi BrewSpace`), sweeping `Experience` row highlight, `ChapterRail` minimal ticks with hover/focus-only tooltips.
+- **Route Transitions:** Dual-layer verdigris + basalt curtain wipe (`RouteTransitionProvider`) integrated with `lenis.scrollTo(0, { immediate: true })`.
 
 ## Asset Provenance
 
-All shipping rasters in `public/images/` carry embedded provenance metadata (`impeccable embed-prompt --scan`: 5/5 clean):
-
-- `editorial/hero-concrete.jpg` — Generated monochrome brutalist concrete light-and-shadow plate (pure editorial framing).
-- `vecta/app-icon.png` — Official app icon from `Natvelniel/Vecta`.
-- `patawi/fijne-dag.jpg`, `patawi/mazzel-dragger.jpg`, `patawi/robusta.jpg` — Verified product line packaging photography from `Natvelniel/PatawiBrewspace`.
+All shipping rasters in `public/images/` carry embedded provenance metadata (`impeccable embed-prompt --scan`: 5/5 clean).

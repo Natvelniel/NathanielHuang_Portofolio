@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { useToast } from "@/components/ui/ToastProvider";
+
 interface CopyEmailButtonProps {
   email: string;
 }
 
 export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+  const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -25,6 +28,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       document.body.removeChild(textarea);
     }
     setCopied(true);
+    showToast("Email address copied");
     window.setTimeout(() => setCopied(false), 2400);
   }
 
@@ -32,7 +36,8 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="btn-press inline-flex min-h-[48px] items-center gap-2.5 border border-[rgba(238,240,236,0.24)] px-5 py-2 text-sm font-medium text-[#eef0ec] hover:bg-[#eef0ec] hover:text-[#101312]"
+      data-cursor="Copy"
+      className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[9px] border border-[rgba(238,240,236,0.24)] px-5 py-2 text-sm font-medium text-[#eef0ec] hover:bg-[#eef0ec] hover:text-[#101312]"
       aria-label={copied ? "Email copied to clipboard" : `Copy email ${email}`}
     >
       <span className="icon-swap-slot" aria-hidden="true">

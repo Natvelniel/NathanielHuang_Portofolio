@@ -5,6 +5,7 @@ import { CaseStudyNav } from "@/components/projects/CaseStudyNav";
 import { VectaArchitectureDiagram } from "@/components/projects/VectaArchitectureDiagram";
 import { CaseStudyMotionScope } from "@/components/ui/MotionProvider";
 import { TransitionLink } from "@/components/ui/RouteTransitionProvider";
+import { CornerMarks } from "@/components/ui/CornerMarks";
 
 export const metadata: Metadata = {
   title: "Vecta Case Study",
@@ -35,9 +36,10 @@ const sections = [
 export default function VectaCaseStudyPage() {
   return (
     <CaseStudyMotionScope>
-      {/* Basalt opening header */}
-      <section className="surface-basalt pt-[112px] pb-20 sm:pt-[128px] sm:pb-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      {/* Deep teal opening header matching homepage Vecta room */}
+      <section className="relative overflow-hidden bg-[#091c1a] text-[#eef0ec] pt-[112px] pb-20 sm:pt-[128px] sm:pb-24">
+        <CornerMarks tone="teal" insetClass="inset-x-6 top-[84px] bottom-6 hidden sm:block" />
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <TransitionLink
             href="/#works"
             transitionLabel="The Curious Builder"
@@ -84,7 +86,7 @@ export default function VectaCaseStudyPage() {
                   href={vectaCaseStudy.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-press inline-flex min-h-[48px] items-center gap-2 bg-[#eef0ec] px-6 py-3 text-[15px] font-semibold text-[#101312] hover:bg-[#8ad4bc]"
+                  className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-[9px] bg-[#eef0ec] px-6 py-3 text-[15px] font-semibold text-[#091c1a] hover:bg-[#8ad4bc]"
                 >
                   <span>View Repository</span>
                   <ArrowUpRight className="btn-arrow-up h-4 w-4" aria-hidden="true" />
@@ -123,7 +125,7 @@ export default function VectaCaseStudyPage() {
       </section>
 
       {/* Silver deep-dive */}
-      <section className="surface-silver py-20 sm:py-28">
+      <section className="surface-silver sheet-seam-light relative z-10 py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <CaseStudyNav
@@ -143,7 +145,7 @@ export default function VectaCaseStudyPage() {
                 <p className="mt-5 max-w-[68ch] text-[17px] leading-[1.7] text-[#444c47]">
                   {vectaCaseStudy.overview}
                 </p>
-                <div className="mt-8 border border-[rgba(16,19,18,0.16)] bg-[#e1e5df] p-6">
+                <div className="mt-8 rounded-[14px] border border-[rgba(16,19,18,0.13)] bg-[#e1e5df] p-6">
                   <p className="text-[14px] font-semibold text-[#101312]">
                     UI Screenshots Status
                   </p>
@@ -215,7 +217,7 @@ export default function VectaCaseStudyPage() {
                           </p>
                         </div>
                         <span
-                          className={`inline-flex shrink-0 items-center px-2.5 py-1 text-[12px] font-semibold ${statusStyle[feature.status]}`}
+                          className={`inline-flex shrink-0 items-center rounded-[7px] px-2.5 py-1 text-[12px] font-semibold ${statusStyle[feature.status]}`}
                         >
                           {feature.status}
                         </span>
@@ -318,7 +320,7 @@ export default function VectaCaseStudyPage() {
                 <TransitionLink
                   href={`/projects/${patawiCaseStudy.slug}`}
                   transitionLabel={patawiCaseStudy.title}
-                  className="btn-press inline-flex min-h-[48px] items-center gap-2.5 bg-[#101312] px-6 py-3 text-[15px] font-semibold text-[#eef0ec] hover:bg-[#1c5e4e]"
+                  className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[9px] bg-[#101312] px-6 py-3 text-[15px] font-semibold text-[#eef0ec] hover:bg-[#1c5e4e]"
                 >
                   <span>Next: {patawiCaseStudy.title}</span>
                   <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />
