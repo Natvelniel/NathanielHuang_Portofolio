@@ -1,848 +1,821 @@
-# PRODUCT REQUIREMENTS DOCUMENT (PRD)
 # THE CURIOUS BUILDER
-## Complete Portfolio Website Redesign & Implementation Specification
+## Complete Product Requirements Document (PRD)
+### Portfolio Website — Design, Experience, Content, Motion & Technical Specification
 
-| Document Information | Details |
-|---|---|
-| Product Name | The Curious Builder |
-| Product Type | Personal Portfolio Website |
-| Owner | Nathaniel Christian Susanto |
-| Product Category | Personal Branding / Developer Portfolio |
-| Primary Design Direction | Immersive Editorial × Spacious Cinematic |
-| Document Version | 1.0 |
-| Status | Implementation Specification |
-| Primary Audience | Recruiters, hiring managers, developers, collaborators, and professional connections |
-| Primary Objective | Present a distinctive personal identity, demonstrate verified capabilities, showcase real projects, and communicate intellectual curiosity |
-
----
-
-# 0. MASTER INSTRUCTIONS FOR THE AI AGENT
-
-You are responsible for auditing, redesigning, implementing, and validating the complete website described in this document.
-
-This document is the primary source of truth for the project.
-
-Follow its requirements carefully.
-
-## 0.1 Your Responsibilities
-
-You must operate as a combination of:
-
-- Senior product designer.
-- Digital art director.
-- UX researcher.
-- Interaction designer.
-- Motion designer.
-- Senior frontend engineer.
-- Accessibility reviewer.
-- Performance engineer.
-
-Your task is not simply to generate attractive frontend code.
-
-You must produce a complete, coherent, responsive, accessible, performant, and professionally credible personal portfolio website.
-
-## 0.2 Priority Rules
-
-When making decisions, follow this priority order:
-
-1. Factual accuracy.
-2. Functional correctness.
-3. User experience and accessibility.
-4. Visual consistency.
-5. Performance.
-6. Motion and decorative effects.
-
-Visual effects must never compromise the higher priorities.
-
-## 0.3 Mandatory Behavioral Rules
-
-You MUST:
-
-- Inspect the existing repository before changing anything.
-- Understand the current architecture before selecting implementation technologies.
-- Preserve working functionality unless there is a clear reason to replace it.
-- Verify project details against actual source code or working applications.
-- Use real project screenshots and real assets whenever available.
-- Clearly distinguish implemented features from planned or experimental features.
-- Build reusable and maintainable components.
-- Implement responsive layouts intentionally.
-- Test the actual website after implementation.
-- Fix major issues before declaring completion.
-- Follow the approved visual direction consistently.
-
-You MUST NOT:
-
-- Invent personal achievements.
-- Invent project metrics.
-- Invent project technologies.
-- Invent project functionality.
-- Invent testimonials.
-- Invent email addresses.
-- Present planned features as completed features.
-- Replace the existing framework without justification.
-- Generate generic placeholder content and leave it in production.
-- Add unnecessary dependencies.
-- Implement animations merely to make the website look complicated.
-- Treat this PRD as permission to ignore existing project constraints.
-
-## 0.4 Handling Missing Information
-
-When information is unavailable:
-
-1. Inspect the repository and available project assets.
-2. Search existing project documentation.
-3. Check available public project links when relevant.
-4. Determine whether the information can be verified.
-5. If it cannot be verified, omit it or use an explicitly labeled temporary placeholder.
-
-Never guess.
-
-Maintain a `CONTENT_VERIFICATION.md` file documenting:
-- Information that has been verified.
-- Information that remains unverified.
-- Content omitted because evidence is unavailable.
-- Assets that still need to be supplied.
-- Any assumptions that require owner approval.
-
-Do not block the entire implementation because a nonessential detail is missing.
+**Document Version:** 1.0  
+**Project Type:** Personal Portfolio Website  
+**Project Status:** New Build / Complete Rework from Zero  
+**Product Name:** The Curious Builder  
+**Tagline:** Curious by Nature. Building with Purpose.  
+**Owner:** Nathaniel Christian Susanto  
+**Primary Role:** Software & Product Builder  
+**Academic Background:** Information Systems, Universitas Kristen Duta Wacana  
+**Concentration:** Data Analytics  
+**Design Direction:** Immersive Editorial × Spacious Cinematic  
+**Visual Identity:** Milky White × Forest Green × Deep Charcoal  
+**Core Motion Philosophy:** Assemble → Transform → Flow
 
 ---
 
-# 1. PRODUCT OVERVIEW
+# 1. PROJECT OVERVIEW
 
-## 1.1 Product Description
+## 1.1 Product Vision
 
-The Curious Builder is a personal portfolio website belonging to Nathaniel Christian Susanto.
+The Curious Builder is a personal portfolio website designed to communicate the identity, capabilities, projects, and intellectual curiosity of Nathaniel Christian Susanto.
 
-It is designed to communicate the identity, capabilities, projects, experiences, and intellectual interests of an Information Systems student who explores technology and turns curiosity into tangible work.
+The website must go beyond the conventional portfolio format of a hero section, a collection of project cards, a skill grid, and a contact form.
 
-The website must present a balanced identity between:
+It should feel like an interactive editorial experience: a carefully composed digital space where typography, layout, imagery, transitions, and motion work together to tell a coherent story.
 
-- Software development.
-- Analytical thinking.
-- Product-oriented problem solving.
-- Technology exploration.
-- Continuous learning.
+The portfolio represents someone who is interested not only in building software, but also in understanding the systems, people, and ideas behind the things being built.
 
-The website should not look like a conventional student portfolio or a generic developer template.
+The experience should communicate five connected themes:
 
-It should feel like a carefully art-directed digital experience.
+1. **Curiosity** — the motivation to explore unfamiliar ideas, technologies, and perspectives.
+2. **Exploration** — the process of learning, experimenting, and understanding.
+3. **Creation** — translating ideas into practical software and digital products.
+4. **Understanding** — connecting technical knowledge with analytical and human perspectives.
+5. **Growth** — continuously developing capabilities through projects, collaboration, and experience.
 
-## 1.2 Brand Identity
+The website must communicate this identity without exaggerating professional experience or presenting the owner as an established senior engineer, professional data scientist, or business analyst.
 
-**Brand Name:**
+## 1.2 Core Concept
 
-The Curious Builder
+The website should behave like a continuous visual narrative rather than a collection of disconnected sections.
 
-**Personal Name:**
+The visitor should experience a sense of progression:
 
-Nathaniel Christian Susanto
+**Curiosity → Exploration → Creation → Understanding → Growth**
 
-**Primary Tagline:**
+This progression should be reflected in:
 
-Curious by Nature. Building with Purpose.
+- Content hierarchy.
+- Layout evolution.
+- Typography.
+- Visual composition.
+- Animation choreography.
+- Transitions between sections.
+- Interaction patterns.
 
-**Professional Positioning:**
+The sections should feel related, but not visually repetitive.
 
-Software & Product Builder.
+A section may begin with separate visual elements that move into position, assemble into a composition, transform into another visual arrangement, and eventually flow into the next section.
 
-**Academic Background:**
+The website should feel dynamic, intentional, and enjoyable to explore.
 
-Information Systems student at Universitas Kristen Duta Wacana (UKDW), Yogyakarta.
-
-**Concentration:**
-
-Data Analytics.
-
-## 1.3 Brand Philosophy
-
-The central idea behind the brand is:
-
-Curiosity leads to exploration. Exploration develops understanding. Understanding becomes the foundation for building something meaningful.
-
-This philosophy should be reflected in the website's information architecture, visual composition, interaction design, and storytelling.
-
-The website should communicate that the owner is not limited to one technology or discipline.
-
-However, intellectual curiosity must not be confused with professional expertise.
-
-Personal interests must be presented honestly as personal interests.
-
-## 1.4 Product Vision
-
-Create a personal portfolio that feels like an immersive digital editorial experience rather than a traditional collection of profile sections.
-
-The experience should communicate personality and professional credibility simultaneously.
-
-Visitors should be able to understand the owner's identity, inspect actual projects, evaluate capabilities, and find contact information without unnecessary effort.
-
----
-
-# 2. PRODUCT OBJECTIVES
-
-## 2.1 Primary Objectives
+## 1.3 Product Objectives
 
 The website must:
 
-1. Establish a recognizable personal brand.
-2. Introduce Nathaniel and his professional positioning.
-3. Showcase two primary projects: Vecta and Patawi BrewSpace.
-4. Demonstrate verified technical capabilities.
-5. Present organizational and leadership experience.
-6. Communicate intellectual curiosity beyond software development.
-7. Provide professional contact channels.
-8. Deliver a memorable and sophisticated browsing experience.
+- Establish a clear professional and personal identity.
+- Showcase actual projects and explain their purpose, development, and contribution.
+- Demonstrate technical capabilities through evidence rather than unsupported claims.
+- Present organizational and collaborative experience.
+- Communicate intellectual interests without confusing them with professional qualifications.
+- Provide accessible contact and professional links.
+- Create a memorable visual experience through purposeful animation and interaction.
+- Maintain strong usability, responsiveness, and performance.
+- Be easy to maintain and update as projects and experience evolve.
 
-## 2.2 Secondary Objectives
+## 1.4 Success Criteria
 
-The website should:
+The portfolio is successful when:
 
-- Demonstrate product thinking.
-- Show the ability to build real applications.
-- Communicate analytical and problem-solving interests.
-- Support internship and entry-level job applications.
-- Support future professional opportunities.
-- Act as a central destination for GitHub and LinkedIn visitors.
-
-## 2.3 Success Criteria
-
-A successful visitor should be able to understand the following within approximately 30 seconds:
-
-- Who is Nathaniel?
-- What does he focus on?
-- What has he built?
-- What capabilities does he have?
-- How can he be contacted?
-
-The website should also encourage interested visitors to inspect the project case studies.
-
-## 2.4 Non-Goals
-
-The website is NOT intended to become:
-
-- A SaaS product.
-- A social media platform.
-- A personal blog platform.
-- A newsletter platform.
-- A CMS.
-- An online course platform.
-- A chatbot interface.
-- A complex interactive game.
-- A developer dashboard.
-
-Do not introduce these features unless explicitly requested in a future scope revision.
+1. A first-time visitor understands who the owner is within approximately 5–10 seconds.
+2. A recruiter can identify the owner's projects, capabilities, and contact information within approximately 30 seconds.
+3. Visitors can understand what each showcased project does and what the owner contributed.
+4. The website feels visually distinctive without sacrificing readability.
+5. Motion enhances comprehension and exploration rather than delaying navigation.
+6. All content remains usable on desktop, tablet, and mobile devices.
+7. The site remains fast despite its animation-rich design.
+8. The implementation contains no fabricated projects, technologies, metrics, achievements, or professional experience.
 
 ---
 
-# 3. TARGET AUDIENCE
+# 2. TARGET AUDIENCE
 
-## 3.1 Primary Audience
+## 2.1 Primary Audience
 
 ### Recruiters and Hiring Managers
 
-They want to quickly understand:
+People evaluating the owner's technical capabilities, project experience, learning ability, and professional potential.
 
-- The candidate's identity.
-- Technical capabilities.
-- Project experience.
-- Practical contributions.
-- Professional maturity.
-- Contact information.
+Their primary questions:
 
-Design implication:
-
-The website must communicate credibility quickly.
-
-Do not hide essential information behind complex interactions.
+- Who is this person?
+- What can this person build?
+- What projects have they worked on?
+- What technologies have they actually used?
+- What responsibilities have they held?
+- How can I contact them?
 
 ### Developers and Technical Professionals
 
-They may want to inspect:
+People interested in understanding the owner's development approach, technical decisions, project architecture, and learning interests.
 
-- Technical stacks.
-- Project architecture.
-- Implementation decisions.
-- Code repositories.
-- Development approaches.
-- Technical challenges.
+Their primary questions:
 
-Design implication:
+- What problems has the owner attempted to solve?
+- How were the projects developed?
+- What technologies and approaches were used?
+- Is there source code or a live demonstration?
 
-Project case studies must contain meaningful technical information.
+### Academic and Collaborative Connections
 
-### Potential Collaborators
+Students, lecturers, communities, and potential collaborators interested in the owner's broader interests.
 
-They may be interested in:
+Their primary questions:
 
-- Shared interests.
-- Project ideas.
-- Technical experimentation.
-- Intellectual exploration.
-- Opportunities to collaborate.
+- What does the owner study?
+- What ideas and disciplines interest them?
+- What projects or activities demonstrate their curiosity?
+- What opportunities exist for collaboration?
 
-Design implication:
+## 2.2 Secondary Audience
 
-The website should communicate personality without becoming overly informal.
-
-## 3.2 Secondary Audience
-
-- University peers.
-- Academic connections.
-- Technology enthusiasts.
-- Product builders.
-- Professional communities.
+- Potential internship supervisors.
+- Academic institutions.
+- Scholarship and postgraduate program reviewers.
+- Communities interested in software, AI, and technology.
 
 ---
 
-# 4. DESIGN DIRECTION AND ART DIRECTION
+# 3. BRAND IDENTITY & POSITIONING
 
-## 4.1 Primary Design Direction
+## 3.1 Brand Name
 
-**IMMERSIVE EDITORIAL × SPACIOUS CINEMATIC**
+**The Curious Builder**
 
-This is the approved design direction.
+The name reflects two characteristics:
 
-The website should combine:
+- Curious: someone who continuously asks questions, explores unfamiliar ideas, and seeks to understand how things work.
+- Builder: someone who translates ideas into practical implementations and tangible outcomes.
 
-- Contemporary editorial design.
-- Premium creative studio aesthetics.
-- Cinematic storytelling.
-- Expressive typography.
-- Spacious compositions.
-- Purposeful motion.
-- Asymmetrical layouts.
+The brand should not feel like a software company or a commercial SaaS product.
 
-The result should feel sophisticated, intentional, and distinctive.
+It should feel personal, thoughtful, contemporary, and technically capable.
 
-## 4.2 Visual Characteristics
+## 3.2 Professional Positioning
 
-### Typography-Driven Composition
+**Software & Product Builder**
 
-Typography must function as both content and visual composition.
+The owner's professional identity should communicate a balance between:
 
-Use:
+- Software development.
+- Product-oriented thinking.
+- Analytical reasoning.
+- Continuous learning.
+- Exploration of technology and society.
 
-- Oversized headings.
-- Strong typographic hierarchy.
-- Expressive line breaks.
-- Contrasting font weights.
-- Carefully controlled letter spacing.
-- Variable text scales.
-- Interesting text alignment.
+Avoid presenting the owner as exclusively a frontend developer, backend developer, data scientist, or AI researcher.
 
-Avoid making every section use the same heading style.
+The portfolio should show a developing technical identity with a broad intellectual foundation.
 
-### Spacious Layouts
+## 3.3 Brand Statement
 
-Use negative space intentionally.
+**Curious by Nature. Building with Purpose.**
 
-Do not fill every viewport with cards, badges, borders, and decorative objects.
+Supporting message:
 
-Whitespace is an important visual element.
+"I enjoy exploring how things work, understanding the problems behind them, and turning ideas into practical digital experiences."
 
-### Asymmetrical Composition
+This message may be refined for visual presentation, but its meaning should remain consistent.
 
-Explore:
+## 3.4 Brand Personality
 
-- Offset columns.
-- Uneven image-to-text ratios.
-- Full-width visual elements.
-- Overlapping compositions.
-- Different section widths.
-- Editorial image placements.
+The website should communicate:
 
-Do not force all sections into a standard two-column layout.
-
-### Cinematic Visual Hierarchy
-
-Each section should have a clear visual focal point.
-
-A visitor should understand the main subject of a viewport without having to inspect every element.
-
-### Visual Variety
-
-Each section should have a distinct composition.
-
-However, visual variety must not destroy the consistency of the overall brand.
-
-## 4.3 Color Direction
-
-The color palette is intentionally open.
-
-Do not automatically reuse the previous dark navy and cobalt blue identity.
-
-Do not assume that a dark-first interface is mandatory.
-
-Explore possible color directions before committing.
-
-Suggested exploration:
-
-**Warm Editorial**
-- Warm white.
-- Off-white.
-- Charcoal.
-- Muted earthy accents.
-
-**Contemporary Minimal**
-- Neutral surfaces.
-- High contrast.
-- One expressive accent color.
-
-**Expressive Editorial**
-- More adventurous color combinations.
-- Contrasting visual sections.
-- Strong typographic compositions.
-
-**Cinematic Contrast**
-- Alternating light and dark sections.
-- Dramatic image treatments.
-- Carefully controlled contrast.
-
-These are alternative exploration directions, not mandatory simultaneous themes.
-
-The selected palette must support the content and typography.
-
-Do not select colors solely because they are currently popular.
-
-No fixed hexadecimal color values are prescribed by this PRD.
-
-The design agent must establish the final palette during the art direction phase.
-
-## 4.4 Typography Selection
-
-Typography must be selected based on the approved visual direction.
-
-Explore combinations such as:
-
-- Contemporary sans-serif for body text.
-- Expressive display typeface for major headings.
-- Optional serif accent for editorial contrast.
-
-Possible font families to evaluate include:
-
-- Inter.
-- Manrope.
-- DM Sans.
-- Space Grotesk.
-- Instrument Serif.
-- Sora.
-- Other suitable typefaces.
-
-These are candidates, not mandatory selections.
-
-Check licensing and font availability before implementation.
-
-Do not use too many font families.
-
-Recommended maximum:
-
-- One primary sans-serif family.
-- One optional display or serif family.
-
-## 4.5 Image Direction
-
-Images should be treated as important visual assets.
-
-Prioritize:
-
-- Actual application screenshots.
-- Actual project interfaces.
-- Real visual materials.
-- Carefully selected editorial imagery where appropriate.
-
-Do not use generic AI-generated images to represent actual projects.
-
-Do not fabricate application screenshots.
-
-Temporary placeholders are acceptable during development only if clearly marked and replaced before launch.
-
-## 4.6 Prohibited Visual Patterns
+- Curious.
+- Thoughtful.
+- Contemporary.
+- Experimental.
+- Analytical.
+- Creative.
+- Calmly confident.
+- Technically capable.
+- Human.
 
 Avoid:
 
-- Generic SaaS landing pages.
-- Repetitive bento grids.
-- Repetitive project cards.
-- Excessive glassmorphism.
-- Generic dark cyberpunk themes.
-- Unnecessary neon gradients.
-- Random particle backgrounds.
-- Generic floating 3D spheres.
-- Excessive blur.
-- Unnecessary decorative grids.
-- Excessive border usage.
-- Decorative code snippets without informational value.
-- Generic AI illustrations.
-- Unnecessary cursor gimmicks.
-
-The website should not look like a template generated from a generic developer portfolio prompt.
+- Corporate stiffness.
+- Excessive futurism.
+- Generic AI aesthetics.
+- Aggressive startup marketing language.
+- Overly playful children's-website styling.
+- Artificially luxurious visual presentation.
 
 ---
 
-# 5. MOTION DESIGN SPECIFICATION
+# 4. VISUAL DESIGN SYSTEM
 
-Motion design is a core part of the experience.
+## 4.1 Design Direction
 
-It must be planned as a system, not added randomly after the layout is complete.
+**Immersive Editorial × Spacious Cinematic**
 
-## 5.1 Motion Philosophy
+The visual language combines editorial typography, spacious composition, sophisticated visual hierarchy, and cinematic motion.
 
-Motion should serve at least one of these purposes:
+The experience should resemble an interactive digital publication rather than a conventional developer portfolio template.
 
-1. Establish visual hierarchy.
-2. Reveal content.
-3. Communicate transitions.
-4. Create depth.
-5. Reinforce storytelling.
-6. Provide interaction feedback.
+Design characteristics:
 
-If an animation does none of these, remove it.
+- Oversized typography.
+- Strong visual hierarchy.
+- Generous whitespace.
+- Asymmetric layouts.
+- Large project presentations.
+- Carefully layered visual elements.
+- Distinct section compositions.
+- Editorial-style typography and text placement.
+- Subtle but recognizable visual motifs.
+- Smooth, expressive transitions.
 
-## 5.2 Hero Motion
+The website should feel visually rich without filling every available space.
 
-The hero should establish the visual identity immediately.
+Whitespace is a deliberate design element, not unused space.
 
-Potential techniques:
+## 4.2 Color Palette
 
-### Kinetic Typography
+Use the following palette as the primary design foundation.
 
-- Text enters through staggered animation.
-- Words reveal individually.
-- Lines shift or scale subtly.
-- Headline elements may overlap intentionally.
-- Motion should feel deliberate rather than random.
+| Color | Hex | Purpose |
+|---|---|---|
+| Milky White | `#F5F5EF` | Primary background |
+| Deep Charcoal | `#1C2420` | Primary text and dark sections |
+| Forest Green | `#537B62` | Accent and visual identity |
 
-### Image Mask Reveal
+### Color Distribution
 
-- Images appear through clipping masks.
-- Visuals expand from cropped compositions.
-- Layered reveals create a cinematic entrance.
+Approximate overall distribution:
 
-### Optional Interactive Visual
+- 65–75% Milky White.
+- 20–30% Deep Charcoal.
+- 5–10% Forest Green.
 
-A visual focal point may use:
-- Abstract 3D objects.
-- Depth-based movement.
-- Pointer-responsive interaction.
-- Subtle parallax.
+These proportions are guidelines rather than rigid requirements.
 
-3D is optional.
-
-Do not create a meaningless 3D object just to demonstrate Three.js.
-
-## 5.3 Scroll-Driven Motion
-
-Possible techniques:
-
-### Pinned Storytelling
-
-A section stays visually anchored while its internal content changes.
+### Milky White
 
 Use for:
-- About storytelling.
-- Selected project presentations.
-- Sequential narrative sections.
 
-Do not pin every section.
+- Main page background.
+- Editorial content areas.
+- Light project sections.
+- Spacious visual compositions.
 
-### Image Scaling
+Avoid pure white as the dominant background.
 
-Images gradually scale or expand during scroll.
+### Deep Charcoal
 
 Use for:
-- Project showcases.
-- Large editorial visuals.
+
+- Main typography.
+- Navigation elements.
+- Dark editorial sections.
+- Project contrast panels.
+- Footer.
+- Selected transition environments.
+
+Avoid using pure black unless a specific visual requirement justifies it.
+
+### Forest Green
+
+Use for:
+
+- Accent typography.
+- Highlighted words.
+- Interactive states.
+- Decorative visual elements.
+- Small graphical elements.
+- Progress indicators.
 - Section transitions.
+- Selected buttons and visual focal points.
 
-### Multi-Layer Parallax
+Forest Green should become a recurring visual thread throughout the experience.
 
-Separate foreground and background movement.
+It should not be applied to every component indiscriminately.
 
-Use carefully.
+## 4.3 Color Usage Principles
 
-Avoid excessive movement that makes content difficult to read.
+- Maintain sufficient contrast.
+- Use charcoal for most primary text.
+- Use green to establish hierarchy and identity.
+- Preserve large areas of neutral space.
+- Dark sections should feel intentional, not like arbitrary theme changes.
+- Do not introduce random gradients.
+- Avoid neon colors and excessive glow effects.
+- Do not use gradients merely to make a section look more visually complex.
 
-### Horizontal Transitions
+A subtle tonal variation or gradient may be used when it serves a specific visual composition.
 
-Horizontal movement may be used for selected project sequences.
+## 4.4 Typography
 
-Do not convert the entire website into a horizontal scrolling experience.
+Typography is one of the primary visual instruments of the website.
 
-### Progressive Reveal
+Use a carefully selected type system with at least two complementary roles:
 
-Use combinations of:
-- Clip-path reveals.
-- Vertical translation.
-- Opacity transitions.
-- Scale transitions.
-- Staggered text.
+### Display Typeface
 
-Do not use the exact same entrance animation on every element.
+Used for:
 
-## 5.4 Project Motion
+- Hero headlines.
+- Section titles.
+- Large editorial statements.
+- Project names.
+- Major visual transitions.
 
-Project presentations should include:
+Characteristics:
 
-- Image reveals.
-- Layered screenshot transitions.
-- Fullscreen expansion where appropriate.
-- Typography transitions.
-- Hover feedback.
-- Case study navigation transitions.
+- Distinctive.
+- Strong visual personality.
+- Excellent large-scale readability.
+- Elegant proportions.
 
-The motion should help visitors understand the product.
+Potential candidates:
 
-## 5.5 Micro-Interactions
+- Instrument Serif.
+- DM Serif Display.
+- Playfair Display.
+- A suitable modern editorial display typeface.
 
-Implement selected interactions:
+### Sans-Serif Typeface
 
-- Animated buttons.
-- Smooth underline transitions.
-- Subtle image transformations.
-- Navigation state transitions.
-- Interactive project previews.
-- Focus and hover states.
-- Optional magnetic button movement.
+Used for:
 
-Custom cursor effects are optional.
+- Body text.
+- Navigation.
+- Buttons.
+- Project descriptions.
+- Metadata.
+- Technical information.
 
-Do not replace standard browser usability with custom interaction behavior.
+Potential candidates:
 
-## 5.6 Motion Intensity
+- Inter.
+- Manrope.
+- Geist.
+- DM Sans.
 
-Use different motion intensities.
+Final font selection must be tested with the actual content and overall composition.
 
-| Section | Motion Intensity |
+### Typography Rules
+
+- Use large display typography selectively.
+- Avoid excessive font weights.
+- Establish a consistent hierarchy.
+- Use line breaks as compositional elements.
+- Allow some headlines to occupy multiple lines.
+- Keep body text readable.
+- Avoid long paragraphs spanning the full viewport width.
+- Use letter spacing intentionally.
+- Avoid overly compressed text.
+- Use fluid typography where appropriate.
+
+Example hierarchy:
+
+| Element | Relative Scale |
 |---|---|
-| Hero | High |
-| About | Medium |
-| Projects | High |
-| Expertise | Low to Medium |
-| Experience | Medium |
-| Exploration | Medium |
-| Contact | Low |
+| Hero headline | Very large |
+| Section headline | Large |
+| Project title | Large |
+| Subheading | Medium |
+| Body text | Regular |
+| Metadata | Small |
+| Navigation | Small to medium |
 
-This contrast is intentional.
+Use `clamp()` for responsive type scaling.
 
-Not every section should be visually active.
+## 4.5 Layout System
 
-## 5.7 Scroll Behavior
+The layout should be based on a flexible grid rather than a repetitive card system.
 
-Native vertical scrolling is mandatory as the default interaction model.
+Use:
 
-Do not globally hijack wheel or touch scrolling.
+- 12-column desktop grid as a conceptual foundation.
+- Consistent horizontal page margins.
+- Responsive gutters.
+- Asymmetric column spans.
+- Flexible content widths.
+- Large visual focal areas.
+- Intentional overlaps.
+- Variable section heights.
 
-Pinned sections must:
-- Have predictable duration.
-- Have a clear exit.
-- Work on touch devices.
-- Avoid trapping the visitor.
-- Provide a reduced-motion alternative.
+Avoid forcing every section into the same grid arrangement.
 
-Lenis is optional, not required.
+Each section should have its own composition while maintaining a consistent underlying design system.
 
-If implemented, it must not interfere with browser navigation, accessibility, or touch scrolling.
+### Spacing
 
-## 5.8 Reduced Motion
+Establish a spacing scale based on a consistent unit.
 
-Respect `prefers-reduced-motion`.
+Suggested base spacing:
 
-When reduced motion is enabled:
-- Remove unnecessary parallax.
-- Disable large movement sequences.
-- Avoid forced pinned transitions.
-- Preserve content visibility.
-- Use simpler opacity or static transitions where appropriate.
+- 4px.
+- 8px.
+- 12px.
+- 16px.
+- 24px.
+- 32px.
+- 48px.
+- 64px.
+- 96px.
+- 128px.
 
-All essential information must remain available.
+Larger spacing values should be used for editorial rhythm and major section separation.
+
+## 4.6 Shape Language
+
+Use a restrained combination of:
+
+- Clean rectangular surfaces.
+- Softly rounded image containers.
+- Thin editorial dividers.
+- Circular graphic elements.
+- Asymmetric clipping.
+- Large typographic blocks.
+
+Avoid excessive rounded cards.
+
+Not every element needs a rounded container.
+
+The overall design should remain editorial rather than resembling a generic SaaS dashboard.
 
 ---
 
-# 6. INFORMATION ARCHITECTURE
+# 5. INFORMATION ARCHITECTURE
 
-## 6.1 Main Routes
+## 5.1 Primary Website Structure
 
-Required:
+The website should be a single-page portfolio with the following major sections:
 
-- `/` - Homepage.
-- `/projects/vecta` - Vecta case study.
-- `/projects/patawi-brewspace` - Patawi BrewSpace case study.
-
-Optional routes:
-
-- A custom not-found page.
-- A dedicated resume route only if a verified resume file exists and there is a clear reason to implement it.
-
-Do not create unnecessary pages.
-
-## 6.2 Homepage Section Order
-
-Recommended order:
-
-1. Hero.
-2. About / Exploration.
-3. Selected Works.
-4. Expertise.
-5. Experience & Leadership.
-6. Beyond Code / Intellectual Exploration.
-7. Certifications.
+1. Navigation.
+2. Hero.
+3. About.
+4. Skills & Capabilities.
+5. Selected Projects.
+6. Experience & Involvement.
+7. Exploration & Interests.
 8. Contact.
 9. Footer.
 
-The exact visual layout may vary based on art direction.
+The sections should form a continuous scrolling narrative.
 
-However, all required content must remain discoverable.
+A separate project detail page may be considered if necessary, but the initial implementation should prioritize a cohesive single-page experience.
 
-## 6.3 Navigation
+## 5.2 Navigation
 
-Navigation should contain only essential destinations.
+Navigation should be elegant, minimal, and accessible.
 
-Suggested links:
+Primary navigation:
 
-- Home.
 - About.
-- Works.
-- Expertise.
+- Capabilities.
+- Projects.
 - Experience.
+- Exploration.
 - Contact.
 
-Navigation requirements:
+### Navigation Behavior
 
-- Floating or refined sticky behavior.
-- Clear active state.
-- Responsive mobile behavior.
-- Smooth section navigation.
-- Keyboard accessibility.
-- Visible focus states.
+- Remains accessible while scrolling.
+- Uses a floating or compact sticky presentation.
+- Transitions between light and dark backgrounds.
+- Indicates the currently active section.
+- Supports smooth anchor navigation.
+- Does not obstruct content.
+- Has clear hover, focus, and active states.
 
-Avoid oversized glassmorphism navigation bars.
+On desktop, use a refined floating navigation element.
+
+On mobile, use a compact navigation control with a clearly accessible menu.
+
+Avoid a massive fullscreen menu unless a clear usability benefit is demonstrated.
 
 ---
 
-# 7. DETAILED SECTION REQUIREMENTS
+# 6. SECTION SPECIFICATIONS
 
-# 7.1 HERO SECTION
+# 6.1 HERO SECTION
 
-## Objective
+## Purpose
 
-Establish personal identity and create a memorable first impression.
+Establish identity immediately and create the first memorable impression.
 
-## Required Content
+The hero should communicate:
 
-Name:
-Nathaniel Christian Susanto.
+- The owner's name.
+- Professional positioning.
+- Main philosophy.
+- A clear path to explore projects or contact information.
 
-Brand:
-The Curious Builder.
+## Content
 
-Tagline:
-Curious by Nature. Building with Purpose.
+Primary identity:
 
-Positioning:
-Software & Product Builder.
+**Nathaniel Christian Susanto**
 
-Academic context:
-Information Systems student at Universitas Kristen Duta Wacana (UKDW), with a concentration in Data Analytics.
+Professional descriptor:
+
+**Software & Product Builder**
+
+Main statement:
+
+**Curious by Nature. Building with Purpose.**
+
+Supporting copy:
+
+"Exploring ideas, understanding systems, and building digital experiences through software and analytical thinking."
 
 Primary CTA:
-Explore My Work.
+
+**Explore My Work**
 
 Secondary CTA:
-About Me or Contact.
 
-## Design Requirements
+**Get in Touch**
 
-- Strong typographic composition.
-- Clear visual focal point.
-- Spacious layout.
-- Distinctive hero image or visual element.
-- High-quality entrance motion.
-- Clear CTA hierarchy.
+Additional metadata may include:
 
-Do not use a generic centered developer hero unless justified by the selected art direction.
-
-Do not put too much biography in the hero.
-
-## Acceptance Criteria
-
-- Identity is immediately understandable.
-- Tagline is readable.
-- Main CTA is visible.
-- Hero composition works on desktop and mobile.
-- Motion does not delay content visibility unnecessarily.
-
-# 7.2 ABOUT / EXPLORATION SECTION
-
-## Objective
-
-Introduce the person behind the work.
-
-## Required Information
-
-- Information Systems student.
+- Information Systems.
 - Universitas Kristen Duta Wacana.
 - Data Analytics concentration.
-- Interest in software development.
-- Interest in analytical thinking.
-- Curiosity about technology and intelligent systems.
-- Interest in human behavior and broader social topics.
 
-## Narrative Direction
+Only display details that remain accurate and useful.
 
-The section should communicate an exploratory mindset.
+## Layout Direction
 
-It should not read like a conventional resume biography.
+The hero should use a spacious editorial composition.
 
-Use concise paragraphs and meaningful typographic hierarchy.
+Possible composition:
 
-## Design Requirements
+- Large headline occupying the central or left portion.
+- Name and professional descriptor positioned independently.
+- Supporting text in a smaller editorial block.
+- CTA elements placed with clear hierarchy.
+- A distinctive abstract visual composition on the opposite side or behind the typography.
 
-- Editorial composition.
-- Asymmetrical layout.
-- Text transitions.
-- Optional image or abstract visual.
-- Moderate scroll interaction.
+The abstract visual should not be a generic AI-generated illustration.
 
-## Acceptance Criteria
+It should be an intentional graphic composition that reflects curiosity, exploration, and construction.
 
-- Personal identity is communicated.
-- Academic background is accurate.
-- Professional positioning remains credible.
-- Personal interests are not confused with formal qualifications.
+Potential visual elements:
 
-# 7.3 SELECTED WORKS SECTION
+- Intersecting geometric shapes.
+- Layered typography.
+- Fragmented editorial panels.
+- Moving lines.
+- Abstract forms.
+- Subtle spatial depth.
+- Forest Green accent elements.
 
-## Objective
+Do not make 3D mandatory.
 
-Demonstrate actual development experience through real projects.
+A well-designed 2D composition is preferable to an unnecessary 3D object.
 
-This is a high-priority section.
+## Hero Motion
 
-Only two primary projects are approved for this version.
+The hero must be assembled from separate elements.
 
-Do not add invented projects.
+Suggested sequence:
 
-## PROJECT A: VECTA
+1. Background establishes the visual environment.
+2. Small graphic fragments enter from different directions.
+3. Large typography reveals through clipping or masking.
+4. Name and professional descriptor enter independently.
+5. Supporting copy settles into its final position.
+6. CTA elements appear.
+7. Abstract visual elements complete their composition.
+8. The entire hero settles into a stable state.
 
-Repository:
-https://github.com/Natvelniel/Vecta
+Elements should not all enter simultaneously.
 
-Project Type:
-Individual Project.
+Use staggered timing and spatial hierarchy.
 
-Product Category:
-Career Intelligence Application.
+The hero should communicate motion without becoming visually chaotic.
 
-Platform:
-Desktop and Android/mobile, subject to verification of current platform implementation.
+## Hero Interaction
 
-Product Concept:
+- CTA buttons have responsive hover and press states.
+- Abstract elements may respond subtly to pointer movement.
+- Typography may reveal secondary details through hover where appropriate.
+- Navigation should become available immediately.
+- Avoid making essential information dependent on hover.
 
-Vecta is a local-first career intelligence application designed to help users explore job opportunities, understand skill requirements, evaluate job compatibility, and manage their career application process.
+---
 
-## Known Technical Ecosystem
+# 6.2 ABOUT SECTION
 
-The repository documentation identifies the following technologies:
+## Purpose
+
+Explain the person behind the projects.
+
+This section should establish the connection between technical development, analytical thinking, and broader curiosity.
+
+## Content Direction
+
+Suggested copy:
+
+"I'm an Information Systems student at Universitas Kristen Duta Wacana, currently focused on exploring the intersection of software development, analytical thinking, and technology.
+
+I enjoy understanding how systems work, identifying the problems behind them, and translating ideas into practical digital experiences.
+
+Beyond technology, I'm also interested in human behavior, social structures, and philosophy. These interests shape how I approach problems, interpret information, and think about the systems people interact with."
+
+The text may be refined, but must not introduce unsupported personal claims.
+
+## Layout Direction
+
+Use an editorial two-part composition.
+
+Potential elements:
+
+- Large statement or introduction.
+- Body text in a narrow reading column.
+- Academic metadata.
+- A secondary visual composition.
+- A short highlighted statement.
+
+The section should not resemble a standard biography card.
+
+## About Motion
+
+The section should begin with separate elements that gradually form a coherent layout.
+
+Suggested sequence:
+
+1. A large editorial phrase appears from a masked reveal.
+2. Supporting text enters from a different direction.
+3. Academic metadata moves into position.
+4. A decorative visual element shifts into the composition.
+5. The elements align and settle.
+
+Use different reveal directions to create visual interest.
+
+Avoid applying the same fade-up animation to every paragraph.
+
+---
+
+# 6.3 SKILLS & CAPABILITIES
+
+## Purpose
+
+Present technical capabilities honestly and make the owner's technical foundation easy to understand.
+
+The section should demonstrate breadth without implying equal mastery across all technologies.
+
+## Content Structure
+
+Organize capabilities into meaningful groups.
+
+### Programming Languages
+
+Potential entries:
+
+- C#.
+- PHP.
+- Rust.
+- TypeScript.
+- JavaScript.
+- Python.
+
+### Backend & Application Development
+
+Potential entries:
+
+- Laravel.
+- FastAPI.
+- Rust-based application development.
+- API development.
+- Application architecture.
+
+### Frontend Development
+
+Potential entries:
+
+- Vue 3.
+- TypeScript.
+- JavaScript.
+- Responsive web interfaces.
+
+### Database
+
+Potential entries:
+
+- SQLite.
+- MySQL.
+- Oracle RDBMS.
+
+### Tools & Development Environment
+
+Potential entries:
+
+- Git.
+- GitHub.
+- Visual Studio.
+- Visual Studio Code.
+- Figma.
+
+### AI Integration & Intelligent Systems
+
+Potential entries:
+
+- Gemini API.
+- BYOK integration.
+- AI-assisted application workflows.
+- Generative AI exploration.
+- Agentic AI exploration.
+
+## Important Content Rule
+
+The list above is a candidate inventory, not permission to claim proficiency in every item.
+
+Before publication, verify each technology against actual project usage or demonstrable learning experience.
+
+Classify technologies into three levels:
+
+**Used in Projects**
+
+Technologies with direct implementation experience.
+
+**Familiar**
+
+Technologies the owner has studied or used in a limited context.
+
+**Currently Exploring**
+
+Technologies being actively explored.
+
+Do not use arbitrary percentage skill meters.
+
+Do not use fake proficiency scores.
+
+## Layout Direction
+
+The skills section should feel like a dynamic technical index rather than a grid of logos.
+
+Potential visual approach:
+
+- Large category labels.
+- Horizontally shifting technology lists.
+- Editorial typography.
+- Layered text arrangements.
+- Expandable capability groups.
+- Subtle visual separators.
+
+The visual structure should allow visitors to scan the information quickly.
+
+## Skills Motion
+
+The section should use a shifting-layout concept.
+
+Suggested behavior:
+
+1. Category labels enter from different directions.
+2. Technology names appear progressively.
+3. Groups rearrange into a more compact composition.
+4. Selected categories expand to reveal additional details.
+5. The overall layout shifts as the visitor scrolls.
+6. Elements settle into a readable final arrangement.
+
+Motion must not interfere with reading.
+
+The information must remain accessible without animation.
+
+## Interaction
+
+- Technology labels may have subtle hover states.
+- Category groups may expand or collapse.
+- Active categories should be visually distinguishable.
+- Touch devices must provide equivalent functionality.
+- Do not make the entire section dependent on pointer hover.
+
+---
+
+# 6.4 SELECTED PROJECTS
+
+## Purpose
+
+This is one of the most important sections of the website.
+
+Projects must demonstrate actual capabilities and provide concrete evidence of the owner's development experience.
+
+Use large visual presentations rather than small generic cards.
+
+## Featured Project 01: Vecta
+
+**Project Name:** Vecta  
+**Type:** Personal Project  
+**Role:** Individual Project  
+**Repository:** https://github.com/Natvelniel/Vecta.git
+
+### Project Description
+
+Vecta is a desktop and mobile career intelligence application designed to help users explore job opportunities and understand the relationship between their existing skills and job requirements.
+
+The project explores local-first application architecture, job discovery, skill analysis, and AI-assisted career workflows.
+
+### Known Technology Architecture
+
+Based on the project's documented architecture:
 
 - Tauri 2.
 - Rust.
@@ -851,289 +824,208 @@ The repository documentation identifies the following technologies:
 - TypeScript.
 - Optional Python/FastAPI scraper worker.
 - Multilingual embeddings.
-- Optional Gemini API integration through BYOK.
+- Optional Gemini BYOK integration.
 
-Verify actual repository implementation before publishing.
+The actual implementation status of each component must be verified against the current repository.
 
-Do not imply that every technology runs identically on all platforms.
-
-## Documented Capabilities
+### Documented Product Capabilities
 
 Potential capabilities include:
 
 - Job discovery and scraping.
 - Skill extraction and taxonomy.
 - Semantic job matching.
-- Skill gap analysis.
-- Job posting red-flag detection.
+- Skill-gap analysis.
+- Job-posting red-flag detection.
 - CV management.
 - ATS-oriented CV generation.
 - Application tracking.
 - Optional AI-assisted career workflows.
 
-CRITICAL:
+Only features that are actually implemented and demonstrable may be presented as completed capabilities.
 
-These are documented product capabilities, not automatic proof that every feature is complete.
+Features that are planned, partially implemented, or experimental must be labeled accurately.
 
-Inspect the current implementation.
+### Visual Presentation
 
-Classify each feature as:
+Vecta should receive the largest project presentation on the website.
 
-- Implemented.
-- Partially implemented.
-- Experimental.
-- Planned.
+Potential layout:
 
-Only represent verified implementation status as fact.
+- Large project title.
+- One-sentence product description.
+- Large application screenshot.
+- Short project overview.
+- Technology information.
+- Key implementation highlights.
+- Repository link.
+- Live demonstration link only if one exists and is verified.
 
-## Project Showcase Content
+Use genuine screenshots from the actual application.
 
-Display:
+Do not fabricate UI screenshots or present conceptual mockups as completed product screens.
 
-- Vecta name.
-- Concise product description.
-- Project category.
-- Platform information.
-- Verified technology stack.
-- Verified development contribution.
-- Real screenshots.
-- GitHub link.
-- Case study link.
+### Project Motion
 
-## Project Case Study Structure
+Vecta's project composition may use:
 
-Route:
-`/projects/vecta`
+- Large image reveal through clipping.
+- Screenshot panels entering from different directions.
+- Layered image arrangements.
+- Image expansion during scrolling.
+- Typography moving independently of screenshots.
+- A transition from the project overview into implementation details.
 
-Required subsections:
+The composition should feel like the project is being revealed and assembled.
 
-1. Project Overview.
-2. Problem Context.
-3. Product Goals.
-4. Core Features.
-5. Technical Architecture.
-6. Technology Stack.
-7. Development Process.
-8. Challenges and Decisions.
-9. Current Implementation Status.
-10. Future Improvements, only where documented.
-11. Repository Link.
+Do not animate every screenshot independently without a clear hierarchy.
 
-Do not invent user research, market validation, business outcomes, or performance metrics.
+---
 
-If information is unavailable, omit it.
+## Featured Project 02: Patawi BrewSpace
 
-## PROJECT B: PATAWI BREWSPACE
+**Project Name:** Patawi BrewSpace  
+**Type:** Fullstack Web Application  
+**Role:** Fullstack Development  
+**Live Application:** https://patawi-brewspace-app.vercel.app/
 
-Live Application:
-https://patawi-brewspace-app.vercel.app/
+### Project Description
 
-Project Type:
-Fullstack Web Application.
+Patawi BrewSpace is a coffee ordering web application.
 
-Product Category:
-Coffee Ordering Application.
+The application provides a digital experience for discovering coffee products and managing an ordering workflow.
 
-## Product Concept
+### Known Public-Facing Functionality
 
-A web application for ordering coffee products, including coffee beans.
+Previously observed functionality includes:
 
-## Previously Documented Functionality
-
-Potential features include:
-
-- Product catalog.
-- Product search.
-- Product filtering.
+- Product catalogue.
+- Product search and filtering.
 - Shopping cart.
-- Ordering.
+- Ordering workflow.
 - Order tracking.
 - Customer profile.
 - Favorites.
-- B2B membership.
+- B2B membership functionality.
 
-These must be verified against the live application and source code before publication.
+These capabilities must be checked against the current live application before being published.
 
-## Technology Stack
+### Technology
 
-CURRENT STATUS: UNVERIFIED.
+The technology stack is currently unverified.
 
-Do not assume the framework, programming languages, database, or infrastructure.
+Do not invent frameworks, libraries, databases, hosting infrastructure, or architectural decisions.
 
-Inspect the repository and project configuration if available.
+Only add technologies after checking the actual project repository or implementation.
 
-If the stack cannot be verified, omit the technology stack.
+### Visual Presentation
 
-## Showcase Content
+Use a distinct composition from Vecta.
 
-Display:
+The visual presentation should reflect the product's domain.
 
-- Project name.
-- Product description.
-- Project category.
-- Verified features.
-- Verified contribution.
-- Real screenshots.
+Potential approach:
+
+- Large application preview.
+- Warm editorial imagery.
+- Product-oriented visual hierarchy.
+- Clear explanation of the ordering experience.
+- Feature highlights.
 - Live application link.
-- Case study link.
 
-## Project Case Study
+The project should contrast with Vecta without breaking the portfolio's overall design system.
 
-Route:
-`/projects/patawi-brewspace`
+### Project Motion
 
-Suggested structure:
+Potential choreography:
 
-1. Project Overview.
-2. Product Context.
-3. Application Features.
-4. Development Contribution.
-5. Technical Implementation, only if verified.
-6. Challenges and Decisions, only if documented.
-7. Live Application Link.
+1. Product imagery reveals through a mask.
+2. Interface screenshots slide into position.
+3. Product elements shift into a composed arrangement.
+4. Supporting descriptions appear independently.
+5. The final composition settles before the next section.
 
-Do not invent transaction counts, users, revenue, or business impact.
+Avoid excessive coffee-related decorative illustrations.
 
-# 7.4 EXPERTISE SECTION
+The actual application should remain the main visual evidence.
 
-## Objective
+---
 
-Present technical capabilities honestly and clearly.
+## Project Presentation Rules
 
-Do not make the owner appear more experienced than the available evidence supports.
+- Vecta is the flagship project.
+- Patawi BrewSpace is the second showcased project.
+- Do not add projects that have not been confirmed.
+- Do not display fabricated project metrics.
+- Do not invent user counts, revenue, downloads, performance improvements, or business impact.
+- Do not invent technologies.
+- Do not use fake code snippets or fabricated terminal output.
+- Do not use lines-of-code counts as a measure of project quality.
+- Do not present unfinished features as completed.
+- Do not display a fake live status indicator.
 
-## Candidate Skill Inventory
+If screenshots are missing, create clearly labeled temporary placeholders and document the missing assets.
 
-Verify every skill before publication.
+---
 
-### Programming Languages
+# 6.5 EXPERIENCE & INVOLVEMENT
 
-- C#.
-- PHP.
-- Rust.
-- TypeScript.
-- JavaScript.
+## Purpose
 
-### Backend Development
+Demonstrate leadership, collaboration, responsibility, and organizational experience.
 
-- Laravel.
-- Python.
-- FastAPI.
+This section should communicate that the owner has experience working with people and coordinating activities beyond individual software projects.
 
-### Frontend Development
-
-- Vue 3.
-- JavaScript.
-- TypeScript.
-
-### Databases
-
-- SQLite.
-- MySQL.
-- Oracle RDBMS.
-
-### Application Development
-
-- Tauri 2.
-
-### Tools
-
-- Git.
-- GitHub.
-- Visual Studio.
-- Visual Studio Code.
-- Figma.
-
-### AI Integration
-
-- Gemini API.
-- BYOK integration.
-- AI application integration.
-
-## Skill Classification
-
-Use three categories:
-
-**Used in Projects**
-
-Skills directly used in verifiable projects.
-
-**Familiar**
-
-Skills the owner has worked with but does not claim advanced proficiency in.
-
-**Currently Exploring**
-
-Technologies and concepts being actively explored.
-
-Do not assign arbitrary numerical proficiency percentages.
-
-Do not create fake skill progress bars.
-
-## Design Requirements
-
-- Clear categorization.
-- Editorial layout.
-- Strong typography.
-- Subtle interactions.
-- Easy scanning.
-- No repetitive colorful skill cards.
-
-# 7.5 EXPERIENCE & LEADERSHIP
-
-## Objective
-
-Communicate organizational experience, coordination, and leadership.
-
-## Approved Experience Inventory
+## Content
 
 ### OKAP 2026
 
-Role:
-Chairperson, HMSI.
+**Role:** Chairperson  
+**Organization:** HMSI
 
-Known responsibilities:
+Known details:
+
+- Appointed as chairperson.
 - Led an 11-member committee.
-- Organized an orientation program.
-- Program involved more than 40 new students.
+- Coordinated an orientation program for more than 40 new students.
+- Worked with other organizational parties during preparation and execution.
 
-Verify the dates and figures before publishing.
+All displayed dates and numerical details must be verified before publication.
 
 ### MASASI 2026
 
-Role:
-Program Lead.
+**Role:** Program Lead  
+**Organization:** HMSI
 
-Known responsibilities:
-- Managed recruitment.
-- Coordinated interview processes.
+Known details:
 
-Previously documented applicant information:
-- Six applicants.
-- All accepted.
+- Managed the recruitment process for the program.
+- Coordinated application and interview stages.
+- Six applicants participated.
+- All six applicants were accepted.
 
-Verify before publication.
+Do not exaggerate the scope of responsibility beyond these details.
 
 ### ISCD 2026
 
-Role:
-Steering Committee.
+**Role:** Steering Committee  
+**Organization:** HMSI
 
 Responsibilities:
+
 - Monitoring.
 - Assessment.
 - Feedback.
 - Oversight.
 
-Important:
-The role did not involve taking over operational responsibilities.
+The role involved supervision and evaluation rather than taking over operational responsibilities.
 
 ### Sysfest 2026
 
-Role:
-Steering Committee.
+**Role:** Steering Committee
 
 Responsibilities:
+
 - Monitoring.
 - Evaluation.
 - Feedback.
@@ -1141,1030 +1033,1411 @@ Responsibilities:
 
 ### ISCD 2025
 
-Role:
-Master of Ceremony & Event Division.
+**Role:** Master of Ceremonies & Event Division
 
 Known responsibilities:
-- Event concept.
+
+- Event concept development.
 - Rundown preparation.
-- Cue cards.
+- Cue-card preparation.
 - MC responsibilities.
-- Coordination.
+- Coordination with the event division.
 
 ### HMSI
 
-Role:
-Anggota Sosial Mahasiswa.
+**Role:** Anggota Sosial Mahasiswa
 
-Show only the verified role title until additional responsibilities are documented.
+Display the role without inventing additional responsibilities.
 
-## Design Requirements
+## Layout Direction
 
-- Editorial timeline.
-- Chronological organization.
-- Clear role hierarchy.
-- Progressive timeline animation.
-- Responsive layout.
-- Avoid repetitive experience cards.
+Use an editorial timeline or a shifting chronological composition.
 
-Do not exaggerate responsibility or imply that oversight roles were operational leadership positions.
+Avoid a standard list of rounded experience cards.
 
-# 7.6 BEYOND CODE / INTELLECTUAL EXPLORATION
+Potential composition:
 
-## Objective
+- Large year indicators.
+- Role titles.
+- Organization names.
+- Short descriptions.
+- Timeline lines or visual connectors.
+- Alternating content placement.
 
-Show intellectual curiosity beyond formal technical skills.
+## Experience Motion
 
-This section is an expression of personal interests.
+Suggested choreography:
 
-It must not be presented as professional expertise.
+1. A vertical timeline or structural line grows progressively.
+2. Year indicators enter from opposite directions.
+3. Role titles assemble around the timeline.
+4. Descriptions reveal after the main structure settles.
+5. The timeline shifts as the visitor moves through the section.
 
-## Topic Categories
+The movement should reinforce chronology and progression.
+
+Do not animate every item as a disconnected card.
+
+---
+
+# 6.6 EXPLORATION & INTERESTS
+
+## Purpose
+
+Communicate the owner's broader intellectual curiosity.
+
+This section is important because the portfolio should not represent the owner as someone interested only in writing code.
+
+However, personal interests must be presented as interests, not professional qualifications.
+
+## Content Groups
 
 ### AI & Intelligent Systems
+
+Topics:
 
 - Generative AI.
 - Agentic AI.
 - Multi-agent systems.
 - AI-assisted software development.
+- Human interaction with intelligent systems.
 
 ### Human & Society
+
+Topics:
 
 - Human behavior.
 - Collective behavior.
 - Social structures.
 - Anthropology.
+- The relationship between individuals and their environments.
 
 ### Philosophy
 
-- Epistemology.
+Topics:
+
 - Ontology.
+- Epistemology.
 - Axiology.
+- Nietzsche.
 - Existential philosophy.
-- Philosophical perspectives on human experience and society.
+- The relationship between knowledge, values, and human experience.
 
-## Design Requirements
+Do not imply academic specialization or professional research experience in these areas.
 
-- Experimental editorial composition.
-- Strong typography.
-- Interesting visual transitions.
-- Clear topic hierarchy.
-- Optional subtle interactive exploration.
+## Layout Direction
 
-Do not create fake publications or academic credentials.
+This section should feel like an editorial exploration space.
 
-Do not invent research achievements.
+Potential visual treatment:
 
-# 7.7 CERTIFICATIONS
+- Three large thematic compositions.
+- Oversized topic titles.
+- Interconnected lines.
+- Layered words.
+- Floating topic labels.
+- Short descriptions.
+- Asymmetric layouts.
 
-## Objective
+Avoid a conventional icon grid.
 
-Provide supporting evidence of learning and training.
+## Exploration Motion
 
-Potential certifications:
+Use transformation and spatial rearrangement.
 
-### Foundational C# with Microsoft
+Suggested sequence:
 
-Verification URL:
-https://freecodecamp.org/certification/nathanielchristiansusanto/foundational-c-sharp-with-microsoft
+1. Each topic group enters from a different direction.
+2. Large thematic titles become visible.
+3. Smaller keywords arrange around their parent topic.
+4. Selected keywords shift or transform as the visitor scrolls.
+5. The three themes gradually form a larger connected composition.
+6. The composition flows into the contact section.
 
-### Gemini Academy for Higher Education Training and Certification
+The motion should suggest that curiosity connects different fields.
 
-Issuer information and certificate details must be verified from the original certificate.
+Do not make the section resemble a technical knowledge graph unless that is a deliberate and visually successful design decision.
 
-Do not publish certificate IDs, dates, training hours, or other specific details without checking the original documentation.
+---
 
-## Design Requirements
+# 6.7 CONTACT SECTION
 
-- Minimal presentation.
-- Clear issuer and title.
-- Verification link where available.
-- No oversized certificate cards.
-- Certifications must remain secondary to projects.
+## Purpose
 
-If verification is unavailable, omit the entry until confirmed.
+Provide a clear and memorable conclusion to the portfolio.
 
-# 7.8 CONTACT SECTION
+The final section should invite visitors to connect professionally or explore the owner's work further.
 
-## Objective
+## Content
 
-Provide a clear and memorable way to connect.
+Suggested headline:
 
-## Verified Channels
+**Let's Build Something Meaningful.**
 
-GitHub:
-https://github.com/Natvelniel
+Supporting copy:
 
-LinkedIn:
-https://www.linkedin.com/in/nathaniel-christian-susanto/
+"Have an interesting idea, a project to discuss, or an opportunity to collaborate? I'd be glad to connect."
 
-Email:
-Not yet verified.
+Contact channels:
+
+- GitHub: https://github.com/Natvelniel
+- LinkedIn: https://www.linkedin.com/in/nathaniel-christian-susanto/
+
+Email may be added only after a verified email address is provided.
 
 Do not invent an email address.
 
-If no verified email is available, omit the email CTA.
+## Layout Direction
 
-## Design Requirements
+Use a strong final editorial composition.
 
-- Large closing typography.
-- Minimal composition.
-- Clear external links.
-- Refined hover states.
-- Memorable visual ending.
+Potential elements:
 
-# 7.9 FOOTER
+- Large closing statement.
+- Prominent contact link.
+- GitHub and LinkedIn.
+- A subtle visual motif from the hero returning in transformed form.
+- Minimal footer information.
 
-Include:
+## Contact Motion
 
-- The Curious Builder.
-- Nathaniel Christian Susanto.
-- GitHub.
-- LinkedIn.
-- Copyright information.
+The section should feel like the culmination of the entire narrative.
 
-Do not add fake location, status, live clock, or availability indicators.
+Suggested sequence:
 
----
+1. Previous visual elements transition into a quieter composition.
+2. Large contact typography reveals through a mask.
+3. CTA elements enter and settle.
+4. The recurring Forest Green motif returns.
+5. Footer information appears with restrained motion.
 
-# 8. PROJECT CASE STUDY EXPERIENCE
-
-## 8.1 General Principles
-
-Case studies should provide meaningful technical and product information.
-
-They should not become long marketing pages.
-
-Each case study must have:
-
-- Clear project identity.
-- Strong visual opening.
-- Concise overview.
-- Verified screenshots.
-- Structured information.
-- Technical details where supported.
-- Links to the actual project.
-
-## 8.2 Visual Design
-
-Use large screenshots and editorial compositions.
-
-Potential techniques:
-
-- Full-width product visuals.
-- Layered screenshots.
-- Image transitions.
-- Split-screen information.
-- Sticky project navigation.
-- Section progress indicator.
-
-Do not use fake interface mockups to represent the real application.
-
-## 8.3 Navigation
-
-Provide:
-
-- Back to Home.
-- Next Project, if appropriate.
-- Repository or Live Demo CTA.
-- Clear navigation to other sections.
+The conclusion should feel intentional, not like another generic content section.
 
 ---
 
-# 9. USER EXPERIENCE REQUIREMENTS
+# 7. MOTION DESIGN SYSTEM
 
-## 9.1 General UX
+# 7.1 Core Motion Philosophy
 
-The website must be easy to navigate despite its visual complexity.
+**ASSEMBLE → TRANSFORM → FLOW**
 
-Visitors must not need to understand animation behavior to access information.
+This is the central motion language of The Curious Builder.
 
-Essential information must remain accessible through normal scrolling and navigation.
+Motion is not decoration.
 
-## 9.2 Information Accessibility
+It is part of the information architecture and storytelling.
 
-Do not hide critical project information exclusively behind hover effects.
+Every major animation should serve at least one purpose:
 
-Do not make text appear only after complex pointer interactions.
+- Establish visual hierarchy.
+- Reveal information.
+- Explain relationships.
+- Guide attention.
+- Connect sections.
+- Reinforce the identity.
+- Make interaction feel responsive.
+- Create a sense of continuity.
 
-All essential content must be accessible on mobile.
+Avoid animation without a clear reason.
 
-## 9.3 Interaction Feedback
+## 7.2 Assemble
 
-All interactive elements must provide clear feedback.
+Separate elements enter the composition from different directions and gradually form a complete section.
 
 Examples:
 
-- Buttons change state on hover and focus.
-- Links have visible interaction states.
-- Navigation indicates the active destination.
-- External links are identifiable.
-- Interactive project previews communicate clickability.
+- Typography enters from the left.
+- Images move upward.
+- Metadata enters from the right.
+- Decorative lines grow.
+- Graphic elements shift into alignment.
+- Independent components form a single visual composition.
 
-## 9.4 Navigation Behavior
+The final composition should feel designed rather than randomly scattered.
 
-- Navigation should be predictable.
-- Anchor links should work.
-- Browser back and forward behavior should remain functional.
-- Route changes must not leave stale animation states.
-- Page transitions must not interfere with navigation.
+### Assembly Principles
+
+- Each element has a defined starting position.
+- Each element has a clear destination.
+- Movement follows a visual hierarchy.
+- Staggering should feel intentional.
+- Elements should not collide unpredictably.
+- The final state must be visually stable.
+
+## 7.3 Transform
+
+Elements change their size, position, scale, shape, or relationship to other elements.
+
+Examples:
+
+- A large image becomes a smaller project thumbnail.
+- A headline changes its layout.
+- A visual element moves from one side of the viewport to another.
+- A group of labels reorganizes into a different arrangement.
+- A decorative form changes shape or orientation.
+- A project composition transitions into an experience timeline.
+
+Transformation should preserve visual continuity where appropriate.
+
+The visitor should feel that an element is evolving rather than being replaced by an unrelated object.
+
+## 7.4 Flow
+
+The visual narrative continues naturally from one section into another.
+
+Examples:
+
+- A line grows into the next section.
+- An image panel moves beyond its original boundary.
+- A large typography element becomes part of the following composition.
+- A background changes while content remains visually connected.
+- A shape moves across a section boundary.
+
+Flow should make the website feel like one connected experience.
+
+Avoid treating every section as a completely isolated animation scene.
 
 ---
 
-# 10. RESPONSIVE DESIGN SPECIFICATION
+# 8. MOTION GRAMMAR
 
-The website must be designed intentionally for desktop, tablet, and mobile.
+The implementation should use a consistent vocabulary of motion patterns.
 
-## 10.1 Desktop
+## 8.1 Assembly Reveal
+
+Elements enter from multiple directions and form a complete composition.
+
+Use for:
+
+- Hero.
+- About.
+- Experience.
+- Selected project presentations.
+
+## 8.2 Directional Reveal
+
+Elements enter from a clearly defined direction.
+
+Use:
+
+- Left-to-right.
+- Right-to-left.
+- Bottom-to-top.
+- Top-to-bottom.
+
+Use directional variation intentionally.
+
+Do not use the same direction for every element.
+
+## 8.3 Mask Reveal
+
+Content is revealed through a clipping or masking boundary.
+
+Use for:
+
+- Large headlines.
+- Project images.
+- Section titles.
+- Selected editorial statements.
+
+## 8.4 Organic Morph
+
+An element changes its visual form or proportions.
+
+Possible implementations:
+
+- SVG path morphing.
+- Border-radius transformation.
+- Clip-path transformation.
+- Scale and aspect-ratio changes.
+- Carefully designed shape transitions.
+
+Use only where the transformation remains visually clear.
+
+## 8.5 Spatial Shift
+
+Elements move across the composition as the visitor scrolls.
+
+Use for:
+
+- Technology lists.
+- Project imagery.
+- Decorative graphic elements.
+- Thematic keywords.
+
+## 8.6 Layered Overlap
+
+Elements move in different layers, creating a sense of depth.
+
+Use:
+
+- Foreground and background imagery.
+- Typography overlapping images.
+- Editorial visual panels.
+- Selected project compositions.
+
+Avoid excessive parallax.
+
+## 8.7 Progressive Line Growth
+
+Lines and structural elements grow over time.
+
+Use for:
+
+- Timelines.
+- Dividers.
+- Connectors.
+- Visual paths.
+- Section transitions.
+
+## 8.8 Settle
+
+After movement, elements arrive at a stable and readable position.
+
+This is essential.
+
+The website must not feel as if everything is constantly floating.
+
+Strong motion should be followed by intentional stillness.
+
+---
+
+# 9. MOTION HIERARCHY
+
+Establish three motion levels.
+
+## Level 1: Major Narrative Motion
+
+Large movements that define a section or connect sections.
+
+Examples:
+
+- Hero assembly.
+- Project composition transformation.
+- Large-scale typography movement.
+- Section-to-section transitions.
+
+These animations may be more expressive and visually prominent.
+
+## Level 2: Supporting Motion
+
+Movement that explains the relationship between elements.
+
+Examples:
+
+- Text reveals.
+- Image shifts.
+- Timeline construction.
+- Keyword rearrangement.
+- Group expansion.
+
+These animations should support the primary composition.
+
+## Level 3: Microinteractions
+
+Small movements triggered by user interaction.
+
+Examples:
+
+- Button feedback.
+- Navigation states.
+- Hover effects.
+- Focus states.
+- Image response.
+- Interactive labels.
+
+Microinteractions must remain subtle and fast.
+
+## Motion Rule
+
+Never allow all three levels to compete simultaneously.
+
+A major narrative animation should not occur while every supporting element and interactive component is also performing unrelated movement.
+
+---
+
+# 10. TIMING, EASING & CHOREOGRAPHY
+
+## 10.1 Suggested Timing Tokens
+
+| Motion Type | Suggested Duration |
+|---|---|
+| Microinteraction | 120–220ms |
+| Button response | 150–250ms |
+| Small text reveal | 350–550ms |
+| Supporting element movement | 450–750ms |
+| Main section assembly | 700–1200ms |
+| Large composition transition | 800–1500ms |
+| Complex section choreography | 1200–2200ms |
+
+These values are starting points.
+
+Actual timing must be evaluated visually.
+
+## 10.2 Easing
+
+Use a consistent easing system.
+
+Suggested CSS easing:
+
+- `cubic-bezier(0.22, 1, 0.36, 1)` for smooth deceleration.
+- `cubic-bezier(0.16, 1, 0.3, 1)` for expressive reveals.
+- `cubic-bezier(0.76, 0, 0.24, 1)` for controlled transitions.
+- Standard ease-out for simple interactions.
+
+Avoid excessive elastic or bouncy easing.
+
+The overall motion should feel fluid, sophisticated, and controlled.
+
+## 10.3 Staggering
+
+Stagger elements when their sequence communicates hierarchy.
+
+Suggested starting range:
+
+- 50–100ms between small elements.
+- 80–150ms between major composition elements.
+
+Avoid mechanically applying the same stagger interval to every group.
+
+## 10.4 Animation State
+
+Major elements should have deliberate states:
+
+- Initial.
+- Entering.
+- Active.
+- Transforming.
+- Settling.
+- Resting.
+
+Avoid uncontrolled continuous animations.
+
+---
+
+# 11. SECTION-TO-SECTION TRANSITIONS
+
+Transitions between sections must not all use the same animation.
+
+Use a vocabulary of distinct transitions.
+
+## 11.1 Hero → About
+
+Transition type: **Visual Assembly to Editorial Expansion**
+
+- Hero elements settle.
+- A visual motif moves toward the next section.
+- About typography begins to reveal.
+- The new composition expands into the viewport.
+
+## 11.2 About → Skills
+
+Transition type: **Typography Transformation**
+
+- A selected typographic element changes position or scale.
+- Supporting text clears the composition.
+- Skill categories enter progressively.
+- The visual structure reorganizes into a technical index.
+
+## 11.3 Skills → Projects
+
+Transition type: **Spatial Reorganization**
+
+- Skill labels shift away from the central composition.
+- A large visual surface enters.
+- Project imagery expands.
+- The section changes from abstract technical information to concrete product evidence.
+
+## 11.4 Projects → Experience
+
+Transition type: **Layered Slide and Overlap**
+
+- Project imagery moves or scales away.
+- Structural lines emerge.
+- Experience metadata assembles around a chronological axis.
+
+## 11.5 Experience → Exploration
+
+Transition type: **Structural Transformation**
+
+- Timeline lines extend.
+- Their geometry becomes a connector for the exploration section.
+- Topic groups enter from different spatial directions.
+
+## 11.6 Exploration → Contact
+
+Transition type: **Organic Flow and Settling**
+
+- Topic groups gradually leave or reorganize.
+- The visual composition simplifies.
+- Contact typography becomes the main focal point.
+- The final CTA settles into a stable position.
+
+These are design intentions, not rigid animation scripts. Refine the exact choreography during implementation.
+
+---
+
+# 12. MICROINTERACTION SYSTEM
+
+Microinteractions should make the website feel responsive and carefully crafted.
+
+## 12.1 Navigation
+
+- Active section indicator.
+- Subtle position or color transitions.
+- Clear hover feedback.
+- Keyboard focus styling.
+- Responsive menu states.
+
+## 12.2 Buttons
+
+Buttons should have:
+
+- Hover feedback.
+- Press feedback.
+- Focus-visible state.
+- Appropriate pointer cursor.
+- Smooth transitions.
+
+Potential effects:
+
+- Slight background movement.
+- Underline animation.
+- Subtle scale change.
+- Small arrow movement.
+- Color transition.
+
+Avoid oversized magnetic movement that makes buttons difficult to use.
+
+## 12.3 Magnetic Interaction
+
+A restrained magnetic effect may be used on selected desktop CTAs.
+
+Requirements:
+
+- Only active on suitable pointer devices.
+- Limited movement.
+- No effect on mobile touch interaction.
+- No interference with button click targets.
+- Disabled when reduced motion is requested.
+
+## 12.4 Typography
+
+Selected text may respond to hover.
+
+Possible effects:
+
+- Underline expansion.
+- Color transition.
+- Small positional shift.
+- Reveal of secondary text.
+- Highlighted word transformation.
+
+Do not animate ordinary paragraphs indiscriminately.
+
+## 12.5 Project Images
+
+Project images may use:
+
+- Slight scale response.
+- Controlled crop movement.
+- Subtle cursor-aware positioning.
+- Mask or clipping transitions.
+
+Never distort the screenshot in a way that makes the actual product difficult to inspect.
+
+## 12.6 Cursor
+
+A custom cursor is optional.
+
+If implemented:
+
+- It must not replace the native cursor everywhere.
+- It must remain subtle.
+- It must not obscure content.
+- It must not interfere with text selection.
+- It must be disabled on touch devices.
+- It must respect accessibility settings.
+
+Do not implement a custom cursor merely because portfolio templates frequently do so.
+
+## 12.7 Decorative Elements
+
+Decorative elements may respond to scrolling or pointer movement.
+
+However:
+
+- Movement should be subtle.
+- Decorative motion should not compete with content.
+- Continuous animation should be limited.
+- No random movement without a compositional purpose.
+
+---
+
+# 13. SCROLL BEHAVIOR
+
+## 13.1 Native Scrolling
+
+Native browser scrolling is the default.
+
+Do not implement forced scroll hijacking.
+
+The website must remain usable with standard browser scrolling, keyboard navigation, touch gestures, and assistive technology.
+
+## 13.2 Scroll-Triggered Animation
+
+Use scroll-triggered animation for:
+
+- Section assembly.
+- Content reveals.
+- Timeline construction.
+- Project image reveals.
+- Section transitions.
+
+## 13.3 Scroll-Linked Animation
+
+Use scroll-linked animation selectively.
+
+Potential uses:
+
+- Large image scaling.
+- Controlled horizontal shifts.
+- Typography transformations.
+- Background transitions.
+- Decorative spatial movement.
+
+Avoid making every element dependent on scroll position.
+
+## 13.4 Scroll Performance
+
+- Animate transform and opacity where possible.
+- Avoid excessive layout recalculation.
+- Avoid animating large numbers of DOM elements simultaneously.
+- Use `will-change` selectively.
+- Avoid permanent GPU promotion for every element.
+- Clean up scroll triggers when components unmount.
+- Avoid excessive pinning.
+
+Pinned sections may be used only when they materially improve the narrative.
+
+---
+
+# 14. RESPONSIVE EXPERIENCE
+
+The design must be developed for desktop, tablet, and mobile from the beginning.
+
+## 14.1 Desktop
 
 Priorities:
 
 - Full editorial compositions.
-- Oversized typography.
-- Asymmetrical layouts.
-- Large project visuals.
-- Rich motion.
-- Multi-layer compositions.
+- Large typography.
+- Asymmetric layouts.
+- Layered imagery.
+- Spatial transformations.
+- Rich section choreography.
+- Hover-based microinteractions where appropriate.
 
-## 10.2 Tablet
+## 14.2 Tablet
 
 Priorities:
 
-- Rebalanced layout proportions.
-- Proper typography scaling.
+- Reduced layout complexity.
+- Preserved typography hierarchy.
+- Simplified overlapping elements.
+- Adjusted image proportions.
+- Shorter animation sequences.
+
+Do not simply shrink desktop layouts.
+
+## 14.3 Mobile
+
+Priorities:
+
+- Readability.
+- Clear section hierarchy.
+- Native scrolling.
+- Touch-friendly interactions.
+- Stable layouts.
+- Efficient image loading.
 - Reduced animation complexity.
-- Avoided content collisions.
-- Functional navigation.
 
-## 10.3 Mobile
+Mobile should retain the visual identity of the desktop experience without copying every desktop animation.
 
-Priorities:
+### Mobile Motion Rules
 
-- Vertical storytelling.
-- Readable typography.
-- Touch-friendly controls.
-- Simplified motion.
-- No hover dependency.
-- No horizontal overflow.
-- No broken pinned interactions.
-- Proper image cropping.
+- Remove pointer-dependent interactions.
+- Simplify complex spatial movements.
+- Reduce unnecessary parallax.
+- Avoid horizontal overflow.
+- Avoid large pinned sections.
+- Preserve the core assembly and transformation concept using simpler movement.
+- Respect reduced-motion settings.
 
-Do not simply scale down the desktop interface.
-
-Create mobile-specific compositions when needed.
-
-## 10.4 Responsive Testing
+## 14.4 Responsive Testing
 
 Test at minimum:
 
-- 1440px desktop.
-- 1280px desktop.
-- 1024px tablet landscape.
-- 768px tablet.
-- 390px mobile.
-- 375px mobile.
+- 360px width.
+- 390px width.
+- 768px width.
+- 1024px width.
+- 1280px width.
+- 1440px width.
+- 1920px width.
 
-These are testing viewports, not mandatory design breakpoints.
-
-Select actual breakpoints based on layout behavior.
+These are test targets, not the only supported screen sizes.
 
 ---
 
-# 11. TECHNICAL ARCHITECTURE
+# 15. TECHNICAL ARCHITECTURE
 
-## 11.1 Mandatory Repository Audit
+## 15.1 General Principle
 
-Before implementation, inspect:
+The website should be built as a performant, maintainable, static-first portfolio.
 
-- `package.json`.
-- Lock files.
-- Existing framework.
-- Routing system.
-- Component architecture.
-- CSS architecture.
-- Existing UI libraries.
-- Animation dependencies.
-- Assets and media.
-- Build scripts.
-- Deployment configuration.
-- Existing functionality.
+Do not introduce a backend, database, authentication system, CMS, or administrative dashboard without a demonstrated requirement.
 
-Create a technical audit summary.
+The project should prioritize simplicity and reliability.
 
-Do not replace the existing architecture merely because a different stack is fashionable.
+## 15.2 Recommended Stack
 
-## 11.2 Preferred Stack If a New Implementation Is Necessary
+The following stack is the preferred starting point, subject to a technical setup review before implementation.
 
-Only use this stack if the existing architecture is unsuitable or a migration is technically justified.
-
-Potential stack:
-
-| Layer | Preferred Technology |
+| Layer | Technology |
 |---|---|
 | Framework | Next.js |
+| Routing | Next.js App Router |
 | Language | TypeScript |
 | Styling | Tailwind CSS |
+| Animation | GSAP |
+| Scroll Animation | GSAP ScrollTrigger |
 | Icons | Lucide |
-| Complex Motion | GSAP |
-| Scroll Animations | GSAP ScrollTrigger |
-| UI Motion | Motion |
-| 3D | Three.js, optional |
 | Deployment | Vercel |
+| Optional 3D | Three.js |
 
-Do not install every technology automatically.
+If the implementation environment or current project constraints provide a strong reason to choose another stack, document that reason before changing the recommendation.
 
-Choose dependencies according to actual requirements.
+## 15.3 Rendering Strategy
 
-## 11.3 Architecture Principles
+Prefer static generation for portfolio content.
 
-- Component-based architecture.
-- Reusable layout primitives.
-- Clear separation of content and presentation.
-- Maintainable animation logic.
-- Semantic HTML.
-- Strict TypeScript where applicable.
-- Minimal dependencies.
-- No unnecessary backend.
+Use client-side components only where interactivity or animation requires them.
 
-## 11.4 Static Website Architecture
+Avoid unnecessary client-side rendering for static text and content.
 
-This portfolio does not require a backend by default.
+Keep the initial JavaScript payload controlled.
 
-Do not introduce:
+## 15.4 Animation Architecture
 
-- Database.
-- Authentication.
-- Admin dashboard.
-- CMS.
-- Server-side user accounts.
-- Custom API services.
+Use GSAP and ScrollTrigger for complex choreography.
 
-A static or statically generated website is sufficient unless a verified requirement demonstrates otherwise.
+Use CSS transitions for simple interactions.
 
-## 11.5 Suggested Project Organization
+Use SVG for scalable decorative graphics and controlled shape transformations.
 
-Adapt to the existing framework.
+Use Three.js only if a specific visual requirement cannot be achieved more efficiently with CSS or SVG.
 
-A possible structure:
+Do not introduce Three.js merely to add a 3D object to the hero.
+
+## 15.5 Component Architecture
+
+Suggested structure:
 
 ```text
 src/
-  app/
-    page.tsx
-    projects/
-      vecta/
-        page.tsx
-      patawi-brewspace/
-        page.tsx
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+│
+├── components/
+│   ├── layout/
+│   │   ├── Navigation.tsx
+│   │   ├── Footer.tsx
+│   │   └── SectionWrapper.tsx
+│   │
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── About.tsx
+│   │   ├── Skills.tsx
+│   │   ├── Projects.tsx
+│   │   ├── Experience.tsx
+│   │   ├── Exploration.tsx
+│   │   └── Contact.tsx
+│   │
+│   ├── projects/
+│   │   ├── ProjectShowcase.tsx
+│   │   └── ProjectMetadata.tsx
+│   │
+│   ├── motion/
+│   │   ├── MotionProvider.tsx
+│   │   ├── Reveal.tsx
+│   │   ├── SplitText.tsx
+│   │   ├── SectionTransition.tsx
+│   │   └── useReducedMotion.ts
+│   │
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Link.tsx
+│   │   ├── Typography.tsx
+│   │   └── Container.tsx
+│   │
+│   └── graphics/
+│       ├── HeroGraphic.tsx
+│       └── DecorativeShapes.tsx
+│
+├── data/
+│   ├── profile.ts
+│   ├── projects.ts
+│   ├── skills.ts
+│   ├── experience.ts
+│   └── interests.ts
+│
+├── hooks/
+│   └── useActiveSection.ts
+│
+└── lib/
+    ├── animations.ts
+    ├── motion-config.ts
+    └── utils.ts
 
-  components/
-    layout/
-      Navigation
-      Footer
-      SectionWrapper
-
-    sections/
-      Hero
-      About
-      SelectedWorks
-      Expertise
-      Experience
-      Exploration
-      Certifications
-      Contact
-
-    projects/
-      ProjectShowcase
-      ProjectHero
-      ProjectDetails
-      ProjectNavigation
-
-    ui/
-      Button
-      Link
-      Typography
-      ImageReveal
-
-  animations/
-    hero
-    scroll
-    projects
-    transitions
-
-  content/
-    profile
-    projects
-    experience
-    skills
-    certifications
-
-  styles/
-    globals.css
-
-  lib/
-    utils
-    motion
+public/
+├── images/
+│   ├── projects/
+│   ├── profile/
+│   └── decorative/
+└── fonts/
 ```
 
-This is a suggested organization.
+This is a suggested architecture. Adjust it based on the actual application structure.
 
-Do not force it onto an existing project if a different structure is already working.
+## 15.6 Content Management
 
-## 11.6 Content Separation
-
-Where appropriate, store portfolio information separately from UI components.
+Keep repeated content in structured data files.
 
 Examples:
 
-- Personal information.
-- Projects.
+- Project information.
 - Skills.
-- Organizational experience.
-- Certifications.
-- Social links.
+- Experience.
+- External links.
+- Interest categories.
 
-This makes content verification and future updates easier.
+This should make future updates straightforward.
 
----
+Do not duplicate the same information across multiple components.
 
-# 12. PERFORMANCE REQUIREMENTS
+## 15.7 Code Quality
 
-The website must perform well on ordinary devices.
-
-## 12.1 Core Web Vitals Goals
-
-Target:
-
-- LCP: <= 2.5 seconds.
-- INP: <= 200 milliseconds.
-- CLS: <= 0.1.
-
-These are performance goals, not guaranteed outcomes.
-
-Measure actual performance before claiming compliance.
-
-## 12.2 Image Optimization
-
-- Use appropriately sized images.
-- Prefer modern image formats when supported.
-- Lazy-load below-the-fold media.
-- Avoid loading unnecessary high-resolution assets.
-- Define image dimensions or aspect ratios.
-- Prevent layout shifts.
-- Use responsive image delivery where available.
-
-## 12.3 Animation Performance
-
-- Prefer transform and opacity animations.
-- Avoid unnecessary layout-triggering animations.
-- Avoid expensive continuous rendering loops.
-- Avoid excessive WebGL usage.
-- Clean up event listeners.
-- Clean up animation instances.
-- Prevent duplicate ScrollTrigger instances.
-- Avoid animation initialization before required elements exist.
-- Avoid excessive simultaneous animations.
-
-## 12.4 Loading Strategy
-
-The hero must become visible quickly.
-
-Do not delay the entire website behind a decorative loading screen.
-
-Avoid unnecessary preloader sequences.
-
-If an intro animation is used, the user must still be able to access content promptly.
+- Use TypeScript.
+- Prefer reusable components.
+- Keep components focused.
+- Separate content from presentation.
+- Avoid unnecessary dependencies.
+- Use semantic HTML.
+- Avoid large monolithic components.
+- Use clear naming conventions.
+- Add comments where implementation logic is non-obvious.
+- Avoid comments that simply restate the code.
+- Ensure animations are properly cleaned up.
+- Keep external links correct.
+- Ensure internal navigation works.
 
 ---
 
-# 13. ACCESSIBILITY REQUIREMENTS
+# 16. ACCESSIBILITY
 
-Accessibility is mandatory.
+Accessibility is a core product requirement.
 
-Implement:
+## 16.1 Semantic Structure
 
-- Semantic HTML.
-- Correct heading hierarchy.
-- Keyboard navigation.
-- Visible focus states.
-- Accessible link labels.
-- Appropriate image alt text.
-- Sufficient contrast.
-- Reduced-motion support.
-- Touch-friendly interactive targets.
-- Proper form labels if forms exist.
+Use appropriate elements:
 
-Do not make essential information dependent on animation.
+- `header`.
+- `nav`.
+- `main`.
+- `section`.
+- `article`.
+- `footer`.
+- Headings in logical order.
+- Buttons for actions.
+- Links for navigation.
 
-Do not create custom controls that break standard browser interaction.
+## 16.2 Keyboard Navigation
 
-Do not rely exclusively on color to communicate state.
+- All interactive elements must be keyboard accessible.
+- Focus states must be visible.
+- Navigation must work without a mouse.
+- Interactive controls must not depend exclusively on hover.
 
----
+## 16.3 Reduced Motion
 
-# 14. SEO AND METADATA
+Respect `prefers-reduced-motion`.
 
-Implement basic SEO.
+When reduced motion is enabled:
 
-Required:
+- Disable non-essential spatial transformations.
+- Remove large parallax movements.
+- Reduce or remove decorative continuous animation.
+- Replace complex sequences with simple visibility changes.
+- Preserve access to all content.
+- Keep essential interface feedback.
 
-- Page title.
-- Meta description.
-- Canonical URL where appropriate.
-- Open Graph metadata.
-- Social sharing preview.
-- Favicon.
-- Semantic content hierarchy.
-- Appropriate image alt text.
+Reduced motion must be considered at the architecture level, not added as a last-minute patch.
 
-Suggested homepage title:
+## 16.4 Contrast
 
-`Nathaniel Christian Susanto | The Curious Builder`
+Maintain sufficient contrast for:
 
-Suggested description:
-
-`Explore the projects, technical interests, and work of Nathaniel Christian Susanto, an Information Systems student focused on software development, analytical thinking, and product building.`
-
-Do not include inaccurate claims in metadata.
-
-If the production domain is unknown, do not invent it.
-
----
-
-# 15. CONTENT MANAGEMENT AND VERIFICATION
-
-## 15.1 Source of Truth
-
-All personal and project information must be verified before publication.
-
-Sources include:
-
-- Existing repository.
-- Project README files.
-- Actual application behavior.
-- Original certificates.
-- Verified professional profiles.
-- Owner-provided information.
-
-## 15.2 Content Verification Table
-
-Maintain a table similar to this:
-
-| Content | Verification Status | Publication Rule |
-|---|---|---|
-| Name | Known | Publish |
-| University | Known | Publish |
-| Concentration | Known | Publish |
-| Vecta technologies | Requires repository verification | Publish verified items |
-| Vecta features | Requires implementation verification | Publish verified items |
-| Patawi technologies | Unknown | Omit until verified |
-| Patawi features | Requires application verification | Publish verified items |
-| Organizational figures | Require confirmation | Verify first |
-| Certification details | Require original certificates | Verify first |
-| Email | Unknown | Omit |
-| Project screenshots | Require actual assets | Use verified assets |
-
-## 15.3 Content Integrity Rules
-
-Never fabricate:
-
-- Metrics.
-- Awards.
-- User counts.
-- Revenue.
-- Testimonials.
-- Job titles.
-- Responsibilities.
-- Technical expertise.
-- Project results.
-- Performance benchmarks.
-
-Do not turn a personal interest into a professional qualification.
-
----
-
-# 16. DESIGN SYSTEM REQUIREMENTS
-
-The design system should support the selected editorial direction.
-
-It must be flexible enough to support different section compositions.
-
-## 16.1 Design Tokens
-
-Define reusable tokens for:
-
-- Colors.
-- Typography.
-- Spacing.
-- Layout widths.
-- Border radius.
-- Borders.
-- Shadows.
-- Motion duration.
-- Easing.
-- Responsive behavior.
-
-Do not prescribe fixed token values before art direction is approved.
-
-## 16.2 Typography Tokens
-
-Define styles for:
-
-- Display headings.
-- Section headings.
-- Project headings.
 - Body text.
-- Supporting text.
-- Captions.
 - Navigation.
 - Buttons.
+- Interactive labels.
+- Metadata.
+- Focus indicators.
 
-Use fluid typography where appropriate.
+## 16.5 Images
 
-## 16.3 Layout Tokens
-
-Define:
-
-- Maximum content width.
-- Editorial grid.
-- Section spacing.
-- Horizontal margins.
-- Column behavior.
-- Image aspect ratios.
-- Mobile layout rules.
-
-## 16.4 Motion Tokens
-
-Define reusable motion conventions:
-
-- Fast interaction feedback.
-- Standard UI transition.
-- Section reveal.
-- Large visual transition.
-- Scroll storytelling.
-- Reduced-motion fallback.
-
-Do not use arbitrary timing and easing for every animation.
+- Provide descriptive alternative text for meaningful images.
+- Use empty alt text for purely decorative images.
+- Avoid text embedded in images when HTML text can be used instead.
 
 ---
 
-# 17. IMPLEMENTATION PHASES
+# 17. PERFORMANCE REQUIREMENTS
 
-The project must be implemented in controlled phases.
+The animation-rich experience must not come at the expense of usability.
 
-Do not skip directly to full implementation.
+## 17.1 Performance Targets
 
-## PHASE 1: REPOSITORY AUDIT
+Use Core Web Vitals as practical targets:
 
-Tasks:
+| Metric | Target |
+|---|---|
+| Largest Contentful Paint | ≤ 2.5 seconds |
+| Interaction to Next Paint | ≤ 200ms |
+| Cumulative Layout Shift | ≤ 0.1 |
 
-1. Inspect all relevant project files.
-2. Identify the current framework.
-3. Inspect dependencies.
-4. Review current routes.
-5. Inspect components.
-6. Inspect styling.
-7. Identify available assets.
-8. Inspect current deployment.
-9. Identify existing functionality.
-10. Identify technical constraints.
+These should be measured on realistic devices and network conditions.
 
-Deliverables:
+## 17.2 Optimization
 
-- Repository audit.
-- Existing architecture summary.
-- Asset inventory.
-- Known issues.
-- Technical recommendation.
-- Content verification list.
+- Optimize images.
+- Use modern image formats where appropriate.
+- Lazy-load non-critical imagery.
+- Preload only essential assets.
+- Avoid excessive font files.
+- Use font subsets where practical.
+- Avoid unnecessary animation libraries.
+- Keep client-side components limited.
+- Avoid expensive layout animations.
+- Use transforms for motion whenever possible.
+- Avoid large background videos unless they provide significant value.
 
-Completion criteria:
+## 17.3 Animation Performance
 
-The agent understands the existing implementation before making changes.
+- Prefer `transform` and `opacity`.
+- Avoid repeatedly animating `width`, `height`, `top`, and `left` when a transform can achieve the same effect.
+- Avoid excessive blur and large shadow animations.
+- Limit simultaneous animated elements.
+- Test on mid-range mobile devices.
+- Ensure animations do not cause layout shifts.
 
-## PHASE 2: ART DIRECTION EXPLORATION
+---
 
-Tasks:
+# 18. CONTENT ACCURACY & TRUST
 
-1. Develop at least two genuinely different visual directions.
-2. Create visual references.
-3. Explore color palettes.
-4. Explore typography.
-5. Establish homepage composition.
-6. Establish section compositions.
-7. Develop motion concepts.
-8. Evaluate responsive behavior.
+This portfolio must represent the owner accurately.
 
-Deliverables:
+The following rules are mandatory:
 
-- Moodboard or reference collection.
-- Two visual direction proposals.
-- Typography exploration.
-- Color exploration.
-- Homepage visual concept.
-- Section layout concepts.
-- Motion design proposal.
-- Final recommended direction with rationale.
+1. Never invent professional experience.
+2. Never invent project outcomes.
+3. Never invent project metrics.
+4. Never claim technologies that were not used.
+5. Never present unfinished features as complete.
+6. Never invent certifications.
+7. Never invent email addresses or contact information.
+8. Never exaggerate organizational responsibilities.
+9. Never describe personal interests as professional qualifications.
+10. Never use fake application screenshots.
+11. Never fabricate testimonials.
+12. Never create fake client logos or customer lists.
 
-Completion criteria:
+When information is missing, omit it or mark it for verification.
 
-One coherent art direction is selected before full implementation.
+The visual design must not hide incomplete content behind impressive animations.
 
-Do not treat a color swap as a new direction.
+---
 
-## PHASE 3: DESIGN FOUNDATION
+# 19. SEO & SOCIAL SHARING
 
-Tasks:
-
-1. Define color tokens.
-2. Define typography tokens.
-3. Define layout grid.
-4. Define spacing.
-5. Define image treatment.
-6. Define component behavior.
-7. Define navigation.
-8. Define motion conventions.
-9. Define responsive rules.
-
-Deliverables:
-
-- Design system foundation.
-- Component inventory.
-- Layout specifications.
-- Motion system specification.
-- Responsive behavior specification.
-
-Completion criteria:
-
-The visual foundation is consistent and supports all required sections.
-
-## PHASE 4: HOMEPAGE IMPLEMENTATION
-
-Implementation order:
-
-1. Global foundation.
-2. Navigation.
-3. Hero.
-4. About.
-5. Selected Works.
-6. Expertise.
-7. Experience.
-8. Exploration.
-9. Certifications.
-10. Contact.
-11. Footer.
-
-Do not implement decorative motion before the basic layout is functional.
-
-Completion criteria:
-
-All homepage sections are present and usable.
-
-## PHASE 5: PROJECT CASE STUDIES
-
-Implement:
-
-- Vecta case study.
-- Patawi BrewSpace case study.
+Implement basic technical SEO.
 
 Requirements:
 
-- Correct routing.
+- Descriptive page title.
+- Meta description.
+- Open Graph metadata.
+- Social sharing image.
+- Canonical URL when the final domain is known.
+- Favicon.
+- Appropriate heading structure.
+- Descriptive image alt text.
+- Sitemap and robots configuration where appropriate.
+
+Suggested page title:
+
+**Nathaniel Christian Susanto | Software & Product Builder**
+
+Suggested meta description:
+
+"Explore the projects, technical capabilities, and interests of Nathaniel Christian Susanto, an Information Systems student interested in software development, analytical thinking, and building digital products."
+
+Do not add structured data that makes unsupported professional claims.
+
+---
+
+# 20. ANALYTICS & PRIVACY
+
+The initial website does not require analytics.
+
+Do not add tracking scripts, behavioral monitoring, or third-party analytics by default.
+
+If analytics are introduced later, document:
+
+- What is collected.
+- Why it is collected.
+- Which provider is used.
+- Whether consent is necessary.
+- How user privacy is protected.
+
+Do not create fake live visitor counts or activity indicators.
+
+---
+
+# 21. DEVELOPMENT PHASES
+
+Implementation must proceed in controlled phases.
+
+## Phase 1: Project Foundation
+
+Objectives:
+
+- Initialize the application.
+- Configure the framework.
+- Configure TypeScript.
+- Establish the styling system.
+- Establish typography.
+- Define design tokens.
+- Create the base layout.
+- Set up responsive containers.
+- Configure assets.
+
+Deliverables:
+
+- Running application.
+- Design token system.
+- Typography system.
+- Base layout.
+- Navigation skeleton.
+
+## Phase 2: Static Content & Information Architecture
+
+Objectives:
+
+- Implement all main sections.
+- Add verified portfolio content.
+- Add project information.
+- Add experience information.
+- Add skill categories.
+- Add contact links.
+- Establish semantic structure.
+
+Deliverables:
+
+- Complete static portfolio.
+- Responsive content layout.
+- Functional navigation.
 - Verified content.
-- Real screenshots.
-- Clear information hierarchy.
-- Responsive layouts.
-- External links.
-- Navigation back to homepage.
 
-Completion criteria:
+## Phase 3: Visual Composition
 
-Both project routes work and contain accurate information.
+Objectives:
 
-## PHASE 6: MOTION IMPLEMENTATION
+- Refine each section's composition.
+- Establish asymmetric layouts.
+- Implement typography hierarchy.
+- Integrate project screenshots.
+- Add decorative graphics.
+- Establish the visual relationship between sections.
+
+Deliverables:
+
+- Complete visual design.
+- Distinct section identities.
+- Consistent visual system.
+
+## Phase 4: Motion Foundation
+
+Objectives:
+
+- Configure GSAP.
+- Configure ScrollTrigger.
+- Establish motion tokens.
+- Implement animation lifecycle management.
+- Add reduced-motion handling.
+- Establish reusable animation utilities.
+
+Deliverables:
+
+- Working motion system.
+- Reusable animation patterns.
+- No animation lifecycle leaks.
+
+## Phase 5: Section Choreography
+
+Implement each section's motion identity.
+
+Recommended order:
+
+1. Navigation.
+2. Hero.
+3. About.
+4. Skills.
+5. Projects.
+6. Experience.
+7. Exploration.
+8. Contact.
+
+Then implement the transitions between sections.
+
+Deliverables:
+
+- Complete assembly sequences.
+- Transformation sequences.
+- Section transitions.
+- Distinct animation identities.
+- Natural settling behavior.
+
+## Phase 6: Microinteractions
 
 Implement:
 
-- Hero motion.
-- Section reveals.
-- Scroll storytelling.
-- Project image transitions.
-- Micro-interactions.
-- Navigation interactions.
-- Reduced-motion alternatives.
+- Navigation states.
+- Button interactions.
+- Project image interactions.
+- Text hover states.
+- Selected pointer interactions.
+- Focus states.
+- Mobile equivalents.
 
-Completion criteria:
+Deliverables:
 
-Animations are coherent, responsive, and purposeful.
+- Consistent interaction feedback.
+- Accessible interaction states.
 
-## PHASE 7: RESPONSIVE REFINEMENT
+## Phase 7: Responsive & Accessibility Refinement
 
-Test:
+Objectives:
 
-- Desktop.
-- Tablet.
-- Mobile.
+- Refine tablet and mobile layouts.
+- Simplify mobile animation.
+- Verify keyboard navigation.
+- Test reduced-motion behavior.
+- Verify contrast.
+- Check image descriptions.
+- Remove horizontal overflow.
 
-Fix:
+Deliverables:
 
-- Text overflow.
-- Image cropping.
-- Layout collisions.
-- Broken pinned sections.
-- Navigation issues.
-- Touch interaction problems.
-- Horizontal scrolling.
+- Responsive experience.
+- Accessibility checks.
 
-Completion criteria:
+## Phase 8: Performance & Quality Assurance
 
-All required content remains usable at target viewports.
+Objectives:
 
-## PHASE 8: QUALITY ASSURANCE
+- Optimize assets.
+- Inspect animation performance.
+- Measure Core Web Vitals.
+- Test navigation.
+- Verify external links.
+- Check console errors.
+- Test on mobile devices.
+- Validate deployment.
 
-Test:
+Deliverables:
 
-- All routes.
-- All links.
-- Navigation.
-- Interactive components.
-- Animations.
-- Reduced-motion mode.
-- Keyboard accessibility.
-- Mobile interactions.
-- Performance.
-- Console errors.
-- Broken assets.
-- SEO metadata.
-
-Completion criteria:
-
-No known critical issues remain.
-
-## PHASE 9: FINAL REVIEW
-
-Prepare a final report documenting:
-
-- Implemented sections.
-- Implemented routes.
-- Design decisions.
-- Animation techniques.
-- Technical changes.
-- Verified content.
-- Remaining limitations.
-- Performance findings.
-- Outstanding owner actions.
-
-Do not claim completion if required sections or functionality are still missing.
+- Production-ready application.
+- Performance report.
+- Functional QA checklist.
 
 ---
 
-# 18. ACCEPTANCE CRITERIA
+# 22. ACCEPTANCE CRITERIA
 
-The project is considered complete only when the following criteria are satisfied.
+The project is considered complete only when the following criteria are met.
 
-## 18.1 Visual Acceptance
+## Visual
 
-- [ ] The website follows Immersive Editorial × Spacious Cinematic.
-- [ ] The design is not a generic developer portfolio template.
-- [ ] Typography has a clear hierarchy.
-- [ ] Section layouts are visually varied.
-- [ ] The color system is coherent.
-- [ ] Whitespace is intentional.
-- [ ] Project showcases are visually strong.
-- [ ] Navigation is visually integrated.
-- [ ] Mobile layouts are intentionally designed.
+- [ ] Uses the approved Milky White, Deep Charcoal, and Forest Green palette.
+- [ ] Uses the Immersive Editorial × Spacious Cinematic design direction.
+- [ ] Has distinct visual compositions for each major section.
+- [ ] Avoids generic SaaS card layouts.
+- [ ] Uses strong typography hierarchy.
+- [ ] Maintains intentional whitespace.
+- [ ] Uses real project imagery.
+- [ ] Maintains consistent visual identity.
 
-## 18.2 Motion Acceptance
+## Content
 
-- [ ] Hero has a distinctive entrance.
-- [ ] Scroll transitions have a clear purpose.
-- [ ] Project showcases have appropriate motion.
-- [ ] Micro-interactions provide feedback.
-- [ ] Animation timing is consistent.
-- [ ] No unnecessary scroll hijacking exists.
-- [ ] Reduced-motion behavior works.
-- [ ] Mobile interactions remain usable.
-- [ ] Animations do not obscure essential content.
+- [ ] Hero communicates identity and professional positioning.
+- [ ] About section communicates the owner's background and interests.
+- [ ] Skills are classified honestly.
+- [ ] Vecta is the flagship project.
+- [ ] Patawi BrewSpace is presented accurately.
+- [ ] Experience details are factually verified.
+- [ ] Exploration topics are presented as interests.
+- [ ] Contact links work.
+- [ ] No unsupported claims are present.
 
-## 18.3 Content Acceptance
+## Motion
 
-- [ ] Personal information is accurate.
-- [ ] Project information is verified.
-- [ ] Vecta implementation status is accurately represented.
-- [ ] Patawi technology stack is not invented.
-- [ ] Skills are honestly classified.
-- [ ] Organizational roles are accurate.
-- [ ] Certification information is verified.
-- [ ] No fabricated metrics exist.
-- [ ] No placeholder email exists.
-- [ ] Unverified content is omitted or clearly marked.
+- [ ] Implements the Assemble → Transform → Flow philosophy.
+- [ ] Hero has a distinct assembly sequence.
+- [ ] Major sections have distinct motion identities.
+- [ ] Section transitions are not repetitive.
+- [ ] Motion has clear hierarchy.
+- [ ] Elements settle into stable positions.
+- [ ] Scroll-triggered motion works correctly.
+- [ ] Scroll-linked motion is used selectively.
+- [ ] Microinteractions are consistent.
+- [ ] Reduced-motion mode works.
+- [ ] Mobile motion is appropriately simplified.
+- [ ] No major animation blocks content access.
 
-## 18.4 Functional Acceptance
+## Functionality
 
-- [ ] Homepage loads.
-- [ ] Vecta case study loads.
-- [ ] Patawi case study loads.
 - [ ] Navigation works.
-- [ ] All external links work.
-- [ ] Buttons work.
-- [ ] Browser navigation remains functional.
-- [ ] Mobile navigation works.
-- [ ] No critical console errors remain.
-- [ ] No broken images remain.
+- [ ] Active section state works.
+- [ ] All CTA links work.
+- [ ] Project links work.
+- [ ] Responsive menu works.
+- [ ] External links are valid.
+- [ ] No broken images.
+- [ ] No broken routes.
+- [ ] No critical console errors.
 
-## 18.5 Engineering Acceptance
+## Performance
 
-- [ ] Code is maintainable.
-- [ ] Components are reusable where appropriate.
-- [ ] Animation logic is organized.
-- [ ] No unnecessary dependencies exist.
-- [ ] Responsive behavior is tested.
-- [ ] Accessibility requirements are addressed.
-- [ ] Performance is measured.
-- [ ] Reduced-motion behavior is implemented.
+- [ ] Images are optimized.
+- [ ] Fonts are optimized.
+- [ ] Animation does not create excessive layout shifts.
+- [ ] Mobile experience remains responsive.
+- [ ] Core Web Vitals are measured.
+- [ ] No unnecessary dependencies.
+- [ ] No unnecessary backend infrastructure.
 
 ---
 
-# 19. OUT OF SCOPE
+# 23. EXPLICITLY OUT OF SCOPE
 
-Do not build these features in this project:
+Unless separately requested, do not implement:
 
-- Blog.
-- Newsletter.
-- CMS.
+- Blog or article management.
+- Newsletter subscriptions.
+- User authentication.
 - Admin dashboard.
-- Authentication.
-- User accounts.
-- Database.
+- CMS integration.
+- Backend database.
 - Chatbot.
 - AI assistant embedded in the portfolio.
-- Live clock.
-- Fake online status.
-- Visitor counter.
-- Fake testimonials.
+- Fake live visitor counter.
+- Fake activity status.
+- Testimonials that have not been provided.
+- Client or company logos that have not been verified.
 - Mini-games.
-- Unnecessary interactive experiments.
-- Unrequested backend services.
+- Music playback.
+- Unnecessary 3D environments.
+- Heavy particle systems.
+- Forced scroll hijacking.
+- Excessive custom cursor effects.
+- Decorative features that make the site harder to navigate.
 
-These features are outside the current scope.
-
----
-
-# 20. FINAL EXECUTION INSTRUCTIONS
-
-Before starting any implementation, read this entire PRD.
-
-Then execute the project in the following order:
-
-1. Audit the existing repository.
-2. Document the current architecture.
-3. Verify available content and assets.
-4. Develop two visual directions.
-5. Recommend one direction.
-6. Establish the design foundation.
-7. Implement the homepage.
-8. Implement project case studies.
-9. Implement motion.
-10. Refine responsive behavior.
-11. Perform accessibility and performance testing.
-12. Perform final quality assurance.
-13. Deliver an implementation report.
-
-Do not skip phases.
-
-Do not silently replace the selected art direction with a generic template.
-
-Do not start by installing dependencies.
-
-Do not rewrite the entire application without understanding the existing codebase.
-
-When a technical decision is necessary, explain the reason and choose the simplest solution that satisfies the requirements.
-
-When information is missing, do not invent it.
-
-When a design decision is uncertain, explore alternatives before committing.
+The website is a personal portfolio, not an excuse to build an entire SaaS platform.
 
 ---
 
-# 21. FINAL PRODUCT PRINCIPLE
+# 24. FINAL DESIGN PRINCIPLES
 
-The Curious Builder is not intended to communicate:
+The following principles must guide every design and implementation decision.
 
-"I know many programming languages."
+### 1. Identity Before Decoration
 
-It should communicate:
+The website must communicate who the owner is before attempting to impress visitors with visual effects.
 
-"I am curious about how things work, I explore different perspectives, I develop an understanding, and I turn that understanding into something tangible."
+### 2. Evidence Before Claims
 
-The website must make this philosophy visible through its content, visual composition, interactions, and storytelling.
+Projects and experience must demonstrate capabilities. Never replace evidence with inflated descriptions.
 
-**CURIOUS → EXPLORE → UNDERSTAND → BUILD → GROW**
+### 3. Motion With Meaning
 
-Create a portfolio that feels intentional, memorable, technically credible, and unmistakably personal.
+Every major animation should have a purpose.
 
-The final experience should feel like a carefully crafted digital publication rather than a conventional developer portfolio.
+### 4. Distinct Sections, Connected Narrative
 
-**Be ambitious with the art direction.  
-Be disciplined with the implementation.  
-Be honest with the content.  
-Be intentional with every interaction.**
+Each section should have its own visual identity while maintaining continuity with the overall website.
+
+### 5. Assemble, Transform, Flow
+
+The website's motion language must be built around these three principles.
+
+### 6. Whitespace Is Part of the Design
+
+Do not fill every area simply because it is available.
+
+### 7. Natural Movement, Intentional Stillness
+
+Movement should be expressive, but the final composition must remain readable and stable.
+
+### 8. Desktop and Mobile Are Both First-Class Experiences
+
+Do not treat mobile as a compressed desktop layout.
+
+### 9. Performance Is Part of Design Quality
+
+A beautiful website that feels slow is not a successful website.
+
+### 10. Build for the Person, Not the Trend
+
+Avoid adopting visual trends without a reason connected to the portfolio's identity.
+
+---
+
+# 25. FINAL PRODUCT DEFINITION
+
+The Curious Builder should feel like a thoughtfully designed digital narrative about someone who explores ideas, builds software, thinks analytically, and remains curious about the world beyond technology.
+
+It should be visually expressive but not excessive.
+
+It should be animated but not chaotic.
+
+It should be professional but not corporate.
+
+It should be personal but not self-indulgent.
+
+It should demonstrate technical capabilities through real work while communicating a broader intellectual identity.
+
+The defining experience is:
+
+**A collection of independent elements that assemble into meaningful compositions, transform as the visitor explores, and flow naturally into the next chapter.**
+
+The website should not merely display information.
+
+It should make the process of exploring that information feel intentional, fluid, and memorable.
+
+**The Curious Builder.**
+
+*Curious by Nature. Building with Purpose.*

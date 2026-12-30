@@ -1,26 +1,29 @@
-import { HomeMotionScope } from "@/components/ui/MotionProvider";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { CuriosityInterlude } from "@/components/sections/CuriosityInterlude";
-import { SelectedWorksSection } from "@/components/sections/SelectedWorksSection";
-import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { ExplorationSection } from "@/components/sections/ExplorationSection";
-import { CertificationsSection } from "@/components/sections/CertificationsSection";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { Navigation } from "@/components/layout/Navigation";
+import { Footer } from "@/components/layout/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Skills } from "@/components/sections/Skills";
+import { Projects } from "@/components/sections/Projects";
+import { Experience } from "@/components/sections/Experience";
+import { Exploration } from "@/components/sections/Exploration";
+import { Contact } from "@/components/sections/Contact";
 
 export default function HomePage() {
   return (
-    <HomeMotionScope>
-      <HeroSection />
-      <AboutSection />
-      <CuriosityInterlude />
-      <SelectedWorksSection />
-      <ExpertiseSection />
-      <ExperienceSection />
-      <ExplorationSection />
-      <CertificationsSection />
-      <ContactSection />
-    </HomeMotionScope>
+    <>
+      <ScrollProgress />
+      <Navigation />
+      <main id="main-content" className="overflow-x-clip">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Exploration />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
