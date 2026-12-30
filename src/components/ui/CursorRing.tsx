@@ -28,10 +28,10 @@ export function CursorRing() {
     const dot = dotRef.current;
     if (!ring || !dot) return;
 
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.42, ease: "power3.out" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.42, ease: "power3.out" });
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "none" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "none" });
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.36, ease: "power3.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.36, ease: "power3.out" });
+    const dotX = gsap.quickTo(dot, "x", { duration: 0.06, ease: "none" });
+    const dotY = gsap.quickTo(dot, "y", { duration: 0.06, ease: "none" });
 
     let shown = false;
 
@@ -84,18 +84,18 @@ export function CursorRing() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[105] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`pointer-events-none fixed left-0 top-0 z-[105] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           !visible
-            ? "h-7 w-7 opacity-0 border-[rgba(138,212,188,0.45)]"
+            ? "h-7 w-7 opacity-0 border-[rgba(200,205,212,0.42)]"
             : hasLabel
-              ? "h-[60px] w-[60px] opacity-100 border-[#8ad4bc] bg-[#101312]/88 backdrop-blur-sm"
+              ? "h-[60px] w-[60px] opacity-100 border-[#c8cdd4] bg-[#08090a]/90 backdrop-blur-md"
               : active
-                ? "h-11 w-11 opacity-90 border-[rgba(138,212,188,0.72)] bg-[rgba(138,212,188,0.08)]"
-                : "h-7 w-7 opacity-60 border-[rgba(138,212,188,0.45)] bg-transparent"
+                ? "h-11 w-11 opacity-90 border-[rgba(245,245,243,0.72)] bg-[rgba(200,205,212,0.08)]"
+                : "h-7 w-7 opacity-55 border-[rgba(200,205,212,0.4)] bg-transparent"
         }`}
       >
         {hasLabel && (
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#eef0ec]">
+          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#f5f5f3]">
             {label}
           </span>
         )}
@@ -103,7 +103,7 @@ export function CursorRing() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[106] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8ad4bc] transition-opacity duration-[180ms] ${
+        className={`pointer-events-none fixed left-0 top-0 z-[106] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5f5f3] transition-opacity duration-[160ms] ${
           visible && !hasLabel ? "opacity-90" : "opacity-0"
         }`}
       />

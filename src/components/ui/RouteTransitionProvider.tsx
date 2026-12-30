@@ -25,10 +25,6 @@ const TransitionContext = createContext<TransitionContextValue>({
   isTransitioning: false,
 });
 
-export function useRouteTransition() {
-  return useContext(TransitionContext);
-}
-
 function normalizePath(value: string) {
   const clean = value.split("#")[0].split("?")[0];
   return clean.endsWith("/") ? clean : `${clean}/`;
@@ -45,7 +41,6 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
   const pendingTargetRef = useRef<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Normalize CSS translateY(100%) into GSAP yPercent on mount to avoid double-offset
   useEffect(() => {
     if (accentRef.current && primaryRef.current) {
       gsap.set([accentRef.current, primaryRef.current], { y: 0, yPercent: 100 });
@@ -72,61 +67,38 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
 
     tl.to(primary, {
       yPercent: -100,
-      duration: 0.3,
+      duration: 0.24,
       ease: "power4.inOut",
     }).to(
       accent,
       {
         yPercent: -100,
-        duration: 0.28,
+        duration: 0.22,
         ease: "power4.inOut",
       },
-      "-=0.22",
+      "-=0.17",
     );
   }, []);
 
-  // Wait for pathname change to lift curtain cleanly
   useEffect(() => {
     if (!pendingTargetRef.current) return;
-    const current = normalizePath(pathname);
-    const target = normalizePath(pendingTargetRef.current);
-    if (current === target) {
+    if (normalizePath(pathname) === normalizePath(pendingTargetRef.current)) {
       scrollToTopImmediate();
-      const timer = window.setTimeout(revealCurtain, 20);
+      const timer = window.setTimeout(revealCurtain, 16);
       return () => window.clearTimeout(timer);
     }
   }, [pathname, revealCurtain, scrollToTopImmediate]);
 
-  // Safety timeout so curtain never traps the screen if a navigation stalls
   useEffect(() => {
     if (!isTransitioning) return;
     const safety = window.setTimeout(() => {
-      if (isAnimatingRef.current) {
-        revealCurtain();
-      }
-    }, 1600);
+      if (isAnimatingRef.current) revealCurtain();
+    }, 1200);
     return () => window.clearTimeout(safety);
   }, [isTransitioning, revealCurtain]);
 
   const navigateWithCurtain = useCallback(
     (href: string, label?: string) => {
-      const hasHash = href.includes("#");
-      const currentNormalized = normalizePath(pathname);
-      const targetNormalized = normalizePath(href);
-
-      if (targetNormalized === currentNormalized) {
-        if (hasHash) {
-          const id = href.split("#")[1];
-          const el = document.getElementById(id);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
-
       const prefersReduced =
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -154,26 +126,24 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
       gsap.set([accent, primary], { y: 0, yPercent: 100 });
 
       const tl = gsap.timeline({
-        onComplete: () => {
-          router.push(href);
-        },
+        onComplete: () => router.push(href),
       });
 
       tl.to(accent, {
         yPercent: 0,
-        duration: 0.22,
+        duration: 0.18,
         ease: "power4.inOut",
       }).to(
         primary,
         {
           yPercent: 0,
-          duration: 0.26,
+          duration: 0.22,
           ease: "power4.inOut",
         },
-        "-=0.18",
+        "-=0.14",
       );
     },
-    [pathname, router],
+    [router],
   );
 
   return (
@@ -184,7 +154,7 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
         <div ref={primaryRef} className="route-curtain-primary">
           <span
             ref={labelRef}
-            className="text-xl font-bold tracking-[-0.03em] text-[#eef0ec] sm:text-3xl"
+            className="text-xl font-bold tracking-[-0.03em] text-[#f5f5f3] sm:text-3xl"
           >
             The Curious Builder
           </span>
@@ -200,7 +170,15 @@ interface TransitionLinkProps extends Omit<LinkProps, "href"> {
   className?: string;
   children: ReactNode;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
-  "aria-current"?: "page" | "step" | "location" | "date" | "time" | "true" | "false" | boolean;
+  "aria-current"?:
+    | "page"
+    | "step"
+    | "location"
+    | "date"
+    | "time"
+    | "true"
+    | "false"
+    | boolean;
 }
 
 export function TransitionLink({
@@ -212,7 +190,8 @@ export function TransitionLink({
   prefetch = false,
   ...rest
 }: TransitionLinkProps) {
-  const { navigateWithCurtain } = useRouteTransition();
+  const pathname = usePathname();
+  const { navigateWithCurtain } = useContext(TransitionContext);
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
@@ -227,6 +206,10 @@ export function TransitionLink({
       return;
     }
     if (href.startsWith("http") || href.startsWith("mailto:")) return;
+
+    // Never intercept same-page hash anchors — SmoothScrollProvider handles them cleanly
+    const isSamePage = normalizePath(href) === normalizePath(pathname);
+    if (isSamePage) return;
 
     event.preventDefault();
     navigateWithCurtain(href, transitionLabel);

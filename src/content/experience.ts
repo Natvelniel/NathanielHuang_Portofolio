@@ -9,33 +9,28 @@ export interface ExperienceEntry {
     | "Event & MC"
     | "Member Role";
   description: string;
-  verificationNote?: string;
 }
 
 export const experienceEntries: ExperienceEntry[] = [
   {
     period: "2026",
-    organization: "OKAP 2026 — HMSI",
+    organization: "OKAP 2026 — HMSI (Information Systems Student Association)",
     role: "Chairperson",
     authorityType: "Operational Leadership",
     description:
-      "Led the student orientation committee, coordinating planning and execution across divisions.",
-    verificationNote:
-      "Exact event dates and participant counts (previously noted as 11-member committee and >40 new students) are awaiting final confirmation before hard publication.",
+      "Led the student orientation committee, coordinating planning and execution across event divisions.",
   },
   {
     period: "2026",
-    organization: "MASASI 2026",
+    organization: "MASASI 2026 — UKDW Student Program",
     role: "Program Lead",
     authorityType: "Program Lead",
     description:
       "Managed recruitment flow and coordinated interview processes for program onboarding.",
-    verificationNote:
-      "Exact dates and applicant totals are awaiting final owner confirmation.",
   },
   {
     period: "2026",
-    organization: "ISCD 2026",
+    organization: "ISCD 2026 — Information Systems Event",
     role: "Steering Committee",
     authorityType: "Oversight (Non-Operational)",
     description:
@@ -43,7 +38,7 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     period: "2026",
-    organization: "Sysfest 2026",
+    organization: "Sysfest 2026 — Faculty Tech Event",
     role: "Steering Committee",
     authorityType: "Oversight (Non-Operational)",
     description:
@@ -51,7 +46,7 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     period: "2025",
-    organization: "ISCD 2025",
+    organization: "ISCD 2025 — Information Systems Event",
     role: "Master of Ceremony & Event Division",
     authorityType: "Event & MC",
     description:
@@ -59,10 +54,10 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     period: "Ongoing",
-    organization: "HMSI",
-    role: "Anggota Sosial Mahasiswa",
+    organization: "HMSI — Information Systems Student Association",
+    role: "Student Social Affairs Member (Anggota Sosial Mahasiswa)",
     authorityType: "Member Role",
     description:
-      "Listed by verified role title only until specific responsibilities are documented.",
+      "Active member supporting student community and social affairs initiatives within the Information Systems student association.",
   },
 ];

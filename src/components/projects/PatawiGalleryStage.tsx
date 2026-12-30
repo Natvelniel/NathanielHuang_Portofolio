@@ -27,98 +27,80 @@ const lines = [
     src: "/images/patawi/robusta.jpg",
     alt: "Patawi Coffee Roastery Robusta packaging photography",
   },
-];
+] as const;
 
 export function PatawiGalleryStage() {
-  const [focusedId, setFocusedId] = useState<string | null>(null);
-  const activeLine = lines.find((line) => line.id === focusedId) ?? lines[0];
+  const [selectedId, setSelectedId] = useState<string>(lines[0].id);
+  const activeLine = lines.find((line) => line.id === selectedId) ?? lines[0];
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {/* Monochrome gallery pedestals with pure white 1px inset image outlines & uncropped object-top */}
+      <div
+        className="relative grid grid-cols-1 gap-4 sm:grid-cols-3"
+        role="group"
+        aria-label="Inspect Patawi coffee product lines"
+      >
+        <div
+          data-patawi-beam
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-y-6 left-0 z-20 w-1/3 opacity-0 will-change-transform"
+          style={{
+            background:
+              "linear-gradient(105deg, transparent 0%, rgba(245, 245, 243, 0.14) 50%, transparent 100%)",
+            filter: "blur(18px)",
+          }}
+        />
         {lines.map((line, index) => {
-          const isFocused = focusedId === null || focusedId === line.id;
+          const isSelected = line.id === selectedId;
           return (
-            <button
-              key={line.id}
-              type="button"
-              onClick={() =>
-                setFocusedId((prev) => (prev === line.id ? null : line.id))
-              }
-              aria-pressed={focusedId === line.id}
-              aria-label={`Inspect ${line.name} packaging`}
-              data-cursor="Inspect"
-              className={`patawi-plate text-left overflow-hidden rounded-[14px] bg-[#1e120d] shadow-[0_24px_54px_-22px_rgba(0,0,0,0.72)] ${
-                index === 0
-                  ? "sm:-translate-y-2"
-                  : index === 2
-                    ? "sm:translate-y-2"
-                    : ""
-              } ${
-                isFocused
-                  ? "opacity-100 scale-100"
-                  : "opacity-40 scale-[0.94] grayscale-[0.25]"
-              }`}
-            >
-              {/* Clean object-top & gentle hover only so top COFFEE ROASTERY logo is never cropped */}
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={line.src}
-                  alt={line.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-[420ms] ease-out hover:scale-[1.04]"
-                />
-              </div>
-            </button>
+            <div key={line.id} data-patawi-card={index} className="will-change-[transform,clip-path]">
+              <button
+                type="button"
+                onClick={() => setSelectedId(line.id)}
+                aria-pressed={isSelected}
+                className={`group w-full text-left overflow-hidden rounded-[12px] bg-[#121417] border transition-[transform,opacity,border-color,box-shadow] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isSelected
+                    ? "border-[oklch(1_0_0/0.24)] opacity-100 scale-100 shadow-[0_24px_54px_-22px_rgba(0,0,0,0.85)]"
+                    : "border-transparent opacity-55 scale-[0.965] shadow-[0_0_0_1px_oklch(1_0_0/0.07)] hover:opacity-95"
+                }`}
+              >
+                <div className="aspect-square overflow-hidden bg-[#181b20]">
+                  <img
+                    src={line.src}
+                    width={600}
+                    height={600}
+                    alt={line.alt}
+                    loading="lazy"
+                    className="content-image-frame h-full w-full object-cover object-top transition-transform duration-[420ms] ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex min-h-[44px] items-center justify-between px-3.5 py-2.5">
+                  <span
+                    className={`text-[13px] font-semibold ${
+                      isSelected ? "text-[#f5f5f3]" : "text-[#9299a3]"
+                    }`}
+                  >
+                    {line.name}
+                  </span>
+                </div>
+              </button>
+            </div>
           );
         })}
       </div>
 
-      <div className="mt-7 border-t border-[rgba(243,203,165,0.22)] pt-5">
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label="Highlight Patawi product line"
-        >
-          {lines.map((line) => {
-            const isSelected = focusedId === line.id;
-            return (
-              <button
-                key={line.id}
-                type="button"
-                onClick={() =>
-                  setFocusedId((prev) => (prev === line.id ? null : line.id))
-                }
-                aria-pressed={isSelected}
-                className={`btn-press min-h-[38px] rounded-[9px] px-3.5 text-[13px] font-medium ${
-                  isSelected
-                    ? "bg-[#f3cba5] text-[#2c1810]"
-                    : "border border-[rgba(243,203,165,0.3)] text-[#eef0ec] hover:border-[#f3cba5] hover:text-[#f3cba5]"
-                }`}
-              >
-                {line.name}
-              </button>
-            );
-          })}
-          {focusedId !== null && (
-            <button
-              type="button"
-              onClick={() => setFocusedId(null)}
-              className="min-h-[38px] px-2 text-[12px] text-[#e0c6ad] underline underline-offset-4 hover:text-[#eef0ec]"
-            >
-              Show all
-            </button>
-          )}
-        </div>
-
-        <div key={activeLine.id} className="caption-swap">
-          <p className="mt-3 text-[13px] font-medium text-[#f3cba5]">
-            {activeLine.meta}
-          </p>
-          <p className="mt-1 max-w-[58ch] text-[12px] leading-relaxed text-[#d4bfb0]">
-            {activeLine.detail} Actual packaging photography from Natvelniel/PatawiBrewspace.
-          </p>
-        </div>
+      <div
+        key={activeLine.id}
+        className="caption-swap mt-6 border-t border-[oklch(1_0_0/0.1)] pt-4"
+      >
+        <p className="text-[13.5px] font-medium text-[#f5f5f3]">
+          {activeLine.name}:{" "}
+          <span className="text-[#c8cdd4]">{activeLine.meta}</span>
+        </p>
+        <p className="mt-1 max-w-[60ch] text-[12.5px] leading-relaxed text-[#9299a3] text-pretty">
+          {activeLine.detail} Packaging photography from Natvelniel/PatawiBrewspace.
+        </p>
       </div>
     </div>
   );

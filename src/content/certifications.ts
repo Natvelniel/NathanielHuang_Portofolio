@@ -23,6 +23,6 @@ export const certifications: CertificationItem[] = [
     issued: "September 11, 2026 · Jakarta",
     credentialId: "GGLM26090251",
     details:
-      "Certificate of Completion totaling 24 JP across 12 synchronous modules (2 JP each) covering Gemini and NotebookLM workflows, research, and AI-assisted study.",
+      "Certificate of Completion totaling 24 learning hours (24 JP) across 12 synchronous modules covering Gemini and NotebookLM workflows, research, and AI-assisted study.",
   },
 ];

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-
 import { useToast } from "@/components/ui/ToastProvider";
 
 interface CopyEmailButtonProps {
@@ -14,8 +13,10 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(email);
+      ok = true;
     } catch {
       const textarea = document.createElement("textarea");
       textarea.value = email;
@@ -24,20 +25,28 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       textarea.style.left = "-9999px";
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand("copy");
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
       document.body.removeChild(textarea);
     }
-    setCopied(true);
-    showToast("Email address copied");
-    window.setTimeout(() => setCopied(false), 2400);
+
+    if (ok) {
+      setCopied(true);
+      showToast("Email address copied");
+      window.setTimeout(() => setCopied(false), 2400);
+    } else {
+      showToast("Could not copy automatically — please copy email manually");
+    }
   }
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      data-cursor="Copy"
-      className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[9px] border border-[rgba(238,240,236,0.24)] px-5 py-2 text-sm font-medium text-[#eef0ec] hover:bg-[#eef0ec] hover:text-[#101312]"
+      className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[8px] border border-[oklch(1_0_0/0.14)] bg-[#101216] ps-[18px] pe-5 py-2 text-sm font-medium text-[#f5f5f3] hover:border-[oklch(1_0_0/0.28)] hover:bg-[#f5f5f3] hover:text-[#08090a]"
       aria-label={copied ? "Email copied to clipboard" : `Copy email ${email}`}
     >
       <span className="icon-swap-slot" aria-hidden="true">
@@ -45,11 +54,15 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
           className={`h-4 w-4 icon-swap-layer ${
             copied ? "icon-swap-inactive" : "icon-swap-active"
           }`}
+          strokeWidth={1.75}
+          absoluteStrokeWidth
         />
         <Check
-          className={`h-4 w-4 icon-swap-layer text-[#8ad4bc] ${
+          className={`h-4 w-4 icon-swap-layer text-[#c8cdd4] ${
             copied ? "icon-swap-active" : "icon-swap-inactive"
           }`}
+          strokeWidth={1.75}
+          absoluteStrokeWidth
         />
       </span>
       <span>{copied ? "Copied email" : "Copy email"}</span>

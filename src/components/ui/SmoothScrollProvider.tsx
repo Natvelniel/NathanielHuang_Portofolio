@@ -15,19 +15,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollToTopImmediate: () => void;
-  scrollToHash: (id: string) => void;
   scrollToY: (y: number, duration?: number) => void;
+  scrollToHash: (id: string) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollToTopImmediate: () => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   },
-  scrollToHash: (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  },
   scrollToY: (y: number) => {
     window.scrollTo({ top: y, behavior: "smooth" });
+  },
+  scrollToHash: (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   },
 });
 
@@ -44,8 +44,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     ).matches;
     if (prefersReduced) return;
 
+    // Luxury unhurried cinema inertia (0.068 lerp = weighted liquid silk)
     const lenis = new Lenis({
-      lerp: 0.052,
+      lerp: 0.068,
       smoothWheel: true,
       syncTouch: false,
       wheelMultiplier: 0.85,
@@ -60,7 +61,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth-scroll in-page hash anchors cleanly
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
@@ -78,7 +78,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       if (!el) return;
 
       event.preventDefault();
-      lenis.scrollTo(el, { duration: 1.15, offset: -12 });
+      // Offset -84px guarantees anchored headings always clear the floating navbar
+      lenis.scrollTo(el, { duration: 1.4, offset: -84 });
       window.history.replaceState(null, "", `#${id}`);
     };
 
@@ -100,17 +101,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const scrollToHash = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { duration: 1.15, offset: -12 });
-    } else {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const scrollToY = (y: number, duration = 0.95) => {
+  const scrollToY = (y: number, duration = 1.25) => {
     const target = Math.max(0, y);
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, { duration, force: true });
@@ -119,9 +110,19 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const scrollToHash = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { duration: 1.4, offset: -84 });
+    } else {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <SmoothScrollContext.Provider
-      value={{ scrollToTopImmediate, scrollToHash, scrollToY }}
+      value={{ scrollToTopImmediate, scrollToY, scrollToHash }}
     >
       {children}
     </SmoothScrollContext.Provider>

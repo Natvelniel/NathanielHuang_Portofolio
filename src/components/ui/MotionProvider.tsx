@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  MOTION_DISTANCE,
+  MOTION_EASE,
+  SCROLL_START,
+  SHIFT_ZONES,
+} from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function HomeMotionScope({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
@@ -28,245 +37,190 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
           mobile: boolean;
           finePointer: boolean;
         };
+        const distScale = desktop ? 1 : MOTION_DISTANCE.mobileScale;
         const cleanups: Array<() => void> = [];
 
-        // === CHAPTER 01: 4-BEAT CINEMATIC HERO OPENING TIMELINE ===
-        const heroLinePrimary = root.querySelector<HTMLElement>(
-          '[data-hero-line="primary"]',
-        );
-        const heroLineSerif = root.querySelector<HTMLElement>(
-          '[data-hero-line="serif"]',
-        );
+        // ============================================================
+        // LAYER 1A: VARIED CINEMATIC HERO OPENING ("Muncul dari Sesuatu", ~1.85s)
+        // ============================================================
+        const heroCopy = root.querySelector<HTMLElement>("[data-hero-copy]");
+        const heroWords = root.querySelectorAll<HTMLElement>("[data-hero-word]");
+        const heroSerif = root.querySelector<HTMLElement>("[data-hero-serif]");
         const heroRule = root.querySelector<HTMLElement>("[data-hero-rule]");
-        const heroItems = root.querySelectorAll<HTMLElement>("[data-hero-reveal]");
+        const heroInfo = root.querySelectorAll<HTMLElement>("[data-hero-info]");
         const heroCtas = root.querySelectorAll<HTMLElement>("[data-hero-cta]");
-        const heroPlateWrap = root.querySelector<HTMLElement>("[data-hero-plate]");
+        const heroPlate = root.querySelector<HTMLElement>("[data-hero-plate]");
+        const heroAperture = root.querySelector<HTMLElement>("[data-hero-aperture]");
+        const heroSeam = root.querySelector<HTMLElement>("[data-hero-seam]");
         const heroPlateImg = root.querySelector<HTMLElement>("[data-hero-plate-img]");
-        const heroVeil = root.querySelector<HTMLElement>("[data-hero-veil]");
         const heroTilt = root.querySelector<HTMLElement>("[data-hero-tilt]");
         const heroSheen = root.querySelector<HTMLElement>("[data-hero-sheen]");
-        const heroRailRule = root.querySelector<HTMLElement>("[data-hero-rail-rule]");
-        const railSteps = root.querySelectorAll<HTMLElement>("[data-rail-step]");
-        const navBar = document.querySelector<HTMLElement>("[data-nav-bar]");
-        const chapterTicks = document.querySelectorAll<HTMLElement>("[data-chapter-tick]");
+        const heroRail = root.querySelectorAll<HTMLElement>("[data-hero-rail]");
 
-        const introTl = gsap.timeline({ delay: 0.1 });
+        const introTl = gsap.timeline({ defaults: { overwrite: "auto" } });
 
-        // Beat 1: Calm stage frame arrives first while photograph remains hidden
-        if (heroPlateWrap) {
+        // 1. Concrete Monolith emerges slowly from a glowing vertical center titanium light seam (~2.55s luxury tempo)
+        if (heroSeam) {
+          introTl
+            .fromTo(
+              heroSeam,
+              { scaleY: 0, opacity: 0, transformOrigin: "center center" },
+              { scaleY: 1, opacity: 1, duration: 0.56, ease: "power3.out" },
+              0.04,
+            )
+            .to(
+              heroSeam,
+              { opacity: 0, duration: 0.65, ease: "power2.out" },
+              0.68,
+            );
+        }
+
+        if (heroAperture) {
           introTl.fromTo(
-            heroPlateWrap,
-            { opacity: 0.25 },
+            heroAperture,
+            { clipPath: "inset(6% 49.4% 6% 49.4% round 10px)" },
             {
-              opacity: 1,
-              duration: 0.9,
-              ease: "power2.out",
-              clearProps: "opacity",
+              clipPath: "inset(0% 0% 0% 0% round 10px)",
+              duration: 1.85,
+              ease: "expo.inOut",
+              clearProps: "clipPath",
             },
-            0,
+            0.32,
           );
         }
 
-        // Beat 2: Unhurried shutter veil lifts calmly (2.1s)
-        if (heroVeil) {
-          introTl.fromTo(
-            heroVeil,
-            { yPercent: 0 },
-            {
-              yPercent: -102,
-              duration: 2.1,
-              ease: "power3.inOut",
-            },
-            0.35,
-          );
-        }
-
-        // Beat 3: Luxury darkroom emergence from true absence (2.3s fade + 2.75s dolly settle)
         if (heroPlateImg) {
-          heroPlateImg.style.willChange = "transform, opacity";
           introTl.fromTo(
             heroPlateImg,
-            { opacity: 0, filter: "brightness(0.28)" },
+            { scale: 1.26, filter: "brightness(0.38)" },
             {
-              opacity: 1,
+              scale: 1.02,
               filter: "brightness(1)",
-              duration: 2.3,
-              ease: "sine.inOut",
+              duration: 2.35,
+              ease: "expo.out",
               clearProps: "filter",
-            },
-            0.3,
-          );
-          introTl.fromTo(
-            heroPlateImg,
-            { scale: 1.2 },
-            {
-              scale: 1.03,
-              duration: 2.75,
-              ease: "power2.out",
               onComplete: () => {
-                heroPlateImg.style.willChange = "transform";
                 if (!desktop) return;
                 gsap.to(heroPlateImg, {
                   yPercent: 14,
-                  scale: 1.11,
+                  scale: 1.08,
                   ease: "none",
                   scrollTrigger: {
                     trigger: "#top",
                     start: "top top",
                     end: "bottom top",
-                    scrub: 1.25,
+                    scrub: 1.4,
                   },
                 });
               },
             },
-            0.3,
+            0.32,
           );
         }
 
-        // Beat 4: Headline mask rise & italic serif tracking bloom paced calmly beside photo
-        if (heroLinePrimary) {
-          introTl.fromTo(
-            heroLinePrimary,
-            { yPercent: 118, rotation: 1.8 },
+        // 2. "Curious" & "by" rise leisurely per word out of baseline mask
+        if (heroWords.length > 0) {
+          introTl.from(
+            heroWords,
             {
-              yPercent: 0,
-              rotation: 0,
+              yPercent: 118,
+              rotation: 1.4,
+              opacity: 0,
               duration: 1.35,
+              stagger: 0.18,
               ease: "expo.out",
-              clearProps: "transform",
+              clearProps: "transform,opacity",
             },
-            0.58,
-          );
-        }
-        if (heroLineSerif) {
-          introTl.fromTo(
-            heroLineSerif,
-            { yPercent: 115, letterSpacing: "0.06em", opacity: 0.15 },
-            {
-              yPercent: 0,
-              letterSpacing: "-0.015em",
-              opacity: 1,
-              duration: 1.55,
-              ease: "expo.out",
-              clearProps: "transform,letterSpacing,opacity",
-            },
-            0.78,
+            0.22,
           );
         }
 
-        // Beat 5: Architectural rule, identity, CTAs, navbar & ticks settle quietly
+        // 3. Titanium hairline shoots smoothly left -> right
         if (heroRule) {
-          introTl.fromTo(
+          introTl.from(
             heroRule,
-            { scaleX: 0 },
             {
-              scaleX: 1,
-              duration: 1.1,
+              scaleX: 0,
+              transformOrigin: "left center",
+              duration: 1.25,
               ease: "power4.out",
               clearProps: "transform",
             },
-            1.05,
+            0.52,
           );
         }
-        if (heroItems.length > 0) {
+
+        // 4. "Nature." unfurls slowly via soft light-blur + tracking condensation + subtle X glide
+        if (heroSerif) {
           introTl.fromTo(
-            heroItems,
-            { y: desktop ? 22 : 12, opacity: 0 },
+            heroSerif,
             {
-              y: 0,
+              opacity: 0,
+              x: -22,
+              letterSpacing: "0.09em",
+              filter: "blur(10px)",
+            },
+            {
               opacity: 1,
-              duration: 1.05,
-              stagger: 0.11,
+              x: 0,
+              letterSpacing: "-0.015em",
+              filter: "blur(0px)",
+              duration: 1.65,
               ease: "expo.out",
+              clearProps: "transform,opacity,letterSpacing,filter",
+            },
+            0.56,
+          );
+        }
+
+        if (heroInfo.length > 0) {
+          introTl.from(
+            heroInfo,
+            {
+              y: Math.round(22 * distScale),
+              opacity: 0,
+              duration: 1.12,
+              stagger: 0.12,
+              ease: "expo.out",
+              clearProps: "transform,opacity",
+            },
+            0.82,
+          );
+        }
+
+        if (heroCtas.length > 0) {
+          introTl.from(
+            heroCtas,
+            {
+              y: Math.round(16 * distScale),
+              opacity: 0,
+              duration: 0.96,
+              stagger: 0.12,
+              ease: "power3.out",
               clearProps: "transform,opacity",
             },
             1.18,
           );
         }
-        if (heroCtas.length > 0) {
-          introTl.fromTo(
-            heroCtas,
-            { y: 18, scale: 0.96, opacity: 0 },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.95,
-              stagger: 0.1,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            },
-            1.45,
-          );
-        }
 
-        if (navBar) {
-          introTl.fromTo(
-            navBar,
-            { y: -18, opacity: 0 },
+        if (heroRail.length > 0) {
+          introTl.from(
+            heroRail,
             {
-              y: 0,
-              opacity: 1,
-              duration: 0.95,
+              y: 12,
+              opacity: 0,
+              duration: 0.9,
+              stagger: 0.08,
               ease: "power3.out",
               clearProps: "transform,opacity",
-            },
-            1.3,
-          );
-        }
-        if (heroRailRule) {
-          introTl.fromTo(
-            heroRailRule,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              duration: 1.15,
-              ease: "power4.out",
-              clearProps: "transform",
             },
             1.38,
           );
         }
-        if (railSteps.length > 0) {
-          introTl.fromTo(
-            railSteps,
-            { y: 14, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.08,
-              ease: "expo.out",
-              clearProps: "transform,opacity",
-            },
-            1.5,
-          );
-        }
-        if (desktop && chapterTicks.length > 0) {
-          introTl.fromTo(
-            chapterTicks,
-            { x: 16, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.72,
-              stagger: 0.05,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            },
-            1.6,
-          );
-        }
 
-        // Slow velvet Hero recede as About sheet glides over it
-        const heroStage = root.querySelector<HTMLElement>("[data-hero-stage]");
-        if (heroStage && desktop) {
-          gsap.to(heroStage, {
-            scale: 0.91,
-            yPercent: 12,
-            opacity: 0.35,
-            transformOrigin: "center top",
-            ease: "none",
+        // Hero Counter-Shift Exit: copy rises & fades out while concrete monolith recedes in Z-depth
+        if (desktop) {
+          const heroExitTl = gsap.timeline({
             scrollTrigger: {
               trigger: "#top",
               start: "top top",
@@ -274,29 +228,51 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
               scrub: 1.35,
             },
           });
+
+          if (heroCopy) {
+            heroExitTl.to(
+              heroCopy,
+              { y: -42, opacity: 0.14, ease: "power2.inOut" },
+              0,
+            );
+          }
+
+          if (heroTilt) {
+            heroExitTl.to(
+              heroTilt,
+              {
+                scale: 0.92,
+                yPercent: 10,
+                opacity: 0.35,
+                transformOrigin: "center top",
+                ease: "power2.inOut",
+              },
+              0,
+            );
+          }
         }
 
-        // Pointer-reactive physical depth & raking sheen on Hero concrete plate
-        if (finePointer && heroTilt && heroPlateWrap) {
-          const rx = gsap.quickTo(heroPlateWrap, "rotationX", {
-            duration: 1.05,
+        // 3D pointer-reactive physical depth & raking sheen on Hero concrete plate
+        if (finePointer && heroTilt && heroPlate) {
+          const rx = gsap.quickTo(heroPlate, "rotationX", {
+            duration: 0.85,
             ease: "power3.out",
           });
-          const ry = gsap.quickTo(heroPlateWrap, "rotationY", {
-            duration: 1.05,
+          const ry = gsap.quickTo(heroPlate, "rotationY", {
+            duration: 0.85,
             ease: "power3.out",
           });
-          const tx = gsap.quickTo(heroPlateWrap, "x", {
-            duration: 1.05,
+          const tx = gsap.quickTo(heroPlate, "x", {
+            duration: 0.85,
             ease: "power3.out",
           });
-          const ty = gsap.quickTo(heroPlateWrap, "y", {
-            duration: 1.05,
+          const ty = gsap.quickTo(heroPlate, "y", {
+            duration: 0.85,
             ease: "power3.out",
           });
           const sx = heroSheen
             ? gsap.quickTo(heroSheen, "xPercent", {
-                duration: 1.1,
+                duration: 0.9,
                 ease: "power3.out",
               })
             : null;
@@ -306,17 +282,25 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
             const rect = heroTilt.getBoundingClientRect();
             const nx = Math.max(
               -1,
-              Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth * 0.45)),
+              Math.min(
+                1,
+                (e.clientX - (rect.left + rect.width / 2)) /
+                  (window.innerWidth * 0.42),
+              ),
             );
             const ny = Math.max(
               -1,
-              Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight * 0.45)),
+              Math.min(
+                1,
+                (e.clientY - (rect.top + rect.height / 2)) /
+                  (window.innerHeight * 0.42),
+              ),
             );
-            ry(nx * 4.2);
-            rx(-ny * 3.6);
-            tx(nx * 14);
-            ty(ny * 10);
-            if (sx) sx(nx * 24);
+            ry(nx * 4.8);
+            rx(-ny * 4.0);
+            tx(nx * 12);
+            ty(ny * 8);
+            if (sx) sx(nx * 26);
           };
           const onLeave = () => {
             rx(0);
@@ -334,91 +318,360 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
           });
         }
 
-        // Magnetic primary buttons (smooth weighted pull)
+        // Magnetic primary CTA buttons
         if (finePointer) {
           root.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-            const mx = gsap.quickTo(el, "x", { duration: 0.65, ease: "power3.out" });
-            const my = gsap.quickTo(el, "y", { duration: 0.65, ease: "power3.out" });
+            const mx = gsap.quickTo(el, "x", { duration: 0.55, ease: "power3.out" });
+            const my = gsap.quickTo(el, "y", { duration: 0.55, ease: "power3.out" });
 
-            const onEnterMove = (e: PointerEvent) => {
+            const onMove = (e: PointerEvent) => {
               const r = el.getBoundingClientRect();
               const dx = e.clientX - (r.left + r.width / 2);
               const dy = e.clientY - (r.top + r.height / 2);
-              mx(Math.max(-10, Math.min(10, dx * 0.28)));
-              my(Math.max(-8, Math.min(8, dy * 0.28)));
+              mx(Math.max(-8, Math.min(8, dx * 0.24)));
+              my(Math.max(-6, Math.min(6, dy * 0.24)));
             };
             const onLeave = () => {
               mx(0);
               my(0);
             };
-            el.addEventListener("pointermove", onEnterMove, { passive: true });
+            el.addEventListener("pointermove", onMove, { passive: true });
             el.addEventListener("pointerleave", onLeave, { passive: true });
             cleanups.push(() => {
-              el.removeEventListener("pointermove", onEnterMove);
+              el.removeEventListener("pointermove", onMove);
               el.removeEventListener("pointerleave", onLeave);
             });
           });
         }
 
-        // (Hero philosophy rail now choreographed inside introTl Beat 4)
+        // ============================================================
+        // LAYER 1B: UNIFIED 3-SEGMENT ENTER -> READING HOLD -> EXIT ENGINE
+        // ============================================================
+        root.querySelectorAll<HTMLElement>("[data-shift-band]").forEach((band) => {
+          const noExit = band.dataset.noExit === "true";
+          const shiftLeft = desktop
+            ? band.querySelectorAll<HTMLElement>("[data-shift-left]")
+            : [];
+          const shiftRight = desktop
+            ? band.querySelectorAll<HTMLElement>("[data-shift-right]")
+            : [];
+          const bloomLeft = desktop
+            ? band.querySelectorAll<HTMLElement>("[data-bloom-left]")
+            : [];
+          const bloomRight = desktop
+            ? band.querySelectorAll<HTMLElement>("[data-bloom-right]")
+            : [];
+          const enterY = Math.round(MOTION_DISTANCE.bandEnterY * distScale);
+          const exitY = Math.round(MOTION_DISTANCE.bandExitY * distScale);
 
-        // === LAYER 0: Ambient drifting background typography ===
+          if (noExit) {
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: band,
+                start: SHIFT_ZONES.start,
+                end: SHIFT_ZONES.noExitEnd,
+                scrub: SHIFT_ZONES.scrub,
+              },
+            });
+
+            tl.fromTo(
+              band,
+              { opacity: 0, y: enterY, scale: 0.972 },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 1,
+                ease: MOTION_EASE.editorial,
+              },
+              0,
+            );
+
+            if (shiftLeft.length > 0) {
+              tl.fromTo(
+                shiftLeft,
+                { x: -MOTION_DISTANCE.lateralShift },
+                { x: 0, duration: 1, ease: MOTION_EASE.editorial },
+                0,
+              );
+            }
+            if (shiftRight.length > 0) {
+              tl.fromTo(
+                shiftRight,
+                { x: MOTION_DISTANCE.lateralShift },
+                { x: 0, duration: 1, ease: MOTION_EASE.editorial },
+                0,
+              );
+            }
+            return;
+          }
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: band,
+              start: SHIFT_ZONES.start,
+              end: SHIFT_ZONES.end,
+              scrub: SHIFT_ZONES.scrub,
+            },
+          });
+
+          // Segment 1: Smooth Eased Enter (0.00 -> 0.22)
+          tl.fromTo(
+            band,
+            { opacity: 0, y: enterY, scale: 0.972 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: SHIFT_ZONES.enterDuration,
+              ease: MOTION_EASE.editorial,
+            },
+            0,
+          );
+
+          if (shiftLeft.length > 0) {
+            tl.fromTo(
+              shiftLeft,
+              { x: -MOTION_DISTANCE.lateralShift },
+              {
+                x: 0,
+                duration: SHIFT_ZONES.enterDuration,
+                ease: MOTION_EASE.editorial,
+              },
+              0,
+            );
+          }
+
+          if (shiftRight.length > 0) {
+            tl.fromTo(
+              shiftRight,
+              { x: MOTION_DISTANCE.lateralShift },
+              {
+                x: 0,
+                duration: SHIFT_ZONES.enterDuration,
+                ease: MOTION_EASE.editorial,
+              },
+              0,
+            );
+          }
+
+          // Experience Bloom-Outward from central spine
+          if (bloomLeft.length > 0) {
+            tl.fromTo(
+              bloomLeft,
+              { x: 22 },
+              {
+                x: 0,
+                duration: SHIFT_ZONES.enterDuration,
+                ease: MOTION_EASE.editorial,
+              },
+              0,
+            );
+          }
+          if (bloomRight.length > 0) {
+            tl.fromTo(
+              bloomRight,
+              { x: -24 },
+              {
+                x: 0,
+                duration: SHIFT_ZONES.enterDuration,
+                ease: MOTION_EASE.editorial,
+              },
+              0,
+            );
+          }
+
+          // Segment 2: Reading Sweet-Spot Hold (0.22 -> 0.86) — 100% locked
+          tl.to(band, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: SHIFT_ZONES.holdDuration,
+            ease: "none",
+          });
+
+          // Segment 3: Smooth Eased Exit at top edge (0.86 -> 1.00)
+          tl.to(band, {
+            opacity: 0.14,
+            y: exitY,
+            scale: 0.972,
+            duration: SHIFT_ZONES.exitDuration,
+            ease: MOTION_EASE.section,
+          });
+        });
+
+        // ============================================================
+        // LAYER 1C: SIGNATURE VARIED PER-SECTION ANIMATIONS
+        // ============================================================
+
+        // 1. About Lead Statement — Word-by-Word Scroll Reading Spotlight
+        const leadBlock = root.querySelector<HTMLElement>("[data-spotlight-lead]");
+        if (leadBlock) {
+          const words = leadBlock.querySelectorAll<HTMLElement>("[data-spotlight-word]");
+          if (words.length > 0) {
+            gsap.fromTo(
+              words,
+              { opacity: 0.22 },
+              {
+                opacity: 1,
+                stagger: 0.04,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: leadBlock,
+                  start: "top 88%",
+                  end: "bottom 56%",
+                  scrub: 1.25,
+                },
+              },
+            );
+          }
+        }
+
+        // 2. About Spec Rows — Staggered Wipe from Horizontal Hairlines
+        const specRows = root.querySelectorAll<HTMLElement>("[data-spec-row]");
+        if (specRows.length > 0) {
+          gsap.fromTo(
+            specRows,
+            { x: -12, opacity: 0.2 },
+            {
+              x: 0,
+              opacity: 1,
+              stagger: 0.08,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: specRows[0].parentElement,
+                start: "top 90%",
+                end: "bottom 65%",
+                scrub: 1.2,
+              },
+            },
+          );
+        }
+
+        // 3. Expertise Drafting-Board Wave — Staggered Skill Slide
+        root.querySelectorAll<HTMLElement>("[data-skill-group]").forEach((group) => {
+          const waves = group.querySelectorAll<HTMLElement>("[data-skill-wave]");
+          if (waves.length === 0) return;
+          gsap.fromTo(
+            waves,
+            { x: desktop ? -16 : -8 },
+            {
+              x: 0,
+              stagger: 0.06,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: group,
+                start: "top 92%",
+                end: "top 58%",
+                scrub: 1.2,
+              },
+            },
+          );
+        });
+
+        // 4. Beyond Code — Vertical Aperture Clip-Path Unveil + 3-Speed Staggered Z-Parallax
+        const apertureCards = root.querySelectorAll<HTMLElement>("[data-aperture-card]");
+        if (apertureCards.length > 0) {
+          gsap.fromTo(
+            apertureCards,
+            { clipPath: "inset(16% 0% 0% 0% round 10px)" },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 10px)",
+              stagger: 0.1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: apertureCards[0].parentElement,
+                start: "top 92%",
+                end: "top 54%",
+                scrub: 1.3,
+              },
+            },
+          );
+        }
+
+        if (desktop) {
+          const cols = root.querySelectorAll<HTMLElement>("[data-explore-col]");
+          const offsets: Array<[number, number]> = [
+            [26, -26],
+            [0, 0],
+            [-26, 26],
+          ];
+          cols.forEach((col, i) => {
+            const [fromY, toY] = offsets[i] ?? [0, 0];
+            if (fromY === 0 && toY === 0) return;
+            gsap.fromTo(
+              col,
+              { y: fromY },
+              {
+                y: toY,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: col.parentElement,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1.5,
+                },
+              },
+            );
+          });
+        }
+
+        // 5. Ambient Background Words Parallax
         if (desktop) {
           root
             .querySelectorAll<HTMLElement>("[data-ambient-word]")
             .forEach((word, index) => {
-              word.style.willChange = "transform";
               gsap.fromTo(
                 word,
-                { xPercent: index % 2 === 0 ? -10 : 10, y: -60 },
+                { xPercent: index % 2 === 0 ? -8 : 8, y: -38 },
                 {
-                  xPercent: index % 2 === 0 ? 10 : -10,
-                  y: 60,
+                  xPercent: index % 2 === 0 ? 8 : -8,
+                  y: 38,
                   ease: "none",
                   scrollTrigger: {
                     trigger: word.parentElement,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 1.4,
+                    scrub: 1.3,
                   },
                 },
               );
             });
         }
 
-        // === INTERLUDE: Opposing kinetic ribbon + velocity skew ===
+        // 7. Kinetic Interlude: opposing velocity-skewed monochrome rails
         const interludeTop = root.querySelector<HTMLElement>("[data-interlude-top]");
-        const interludeBottom = root.querySelector<HTMLElement>("[data-interlude-bottom]");
+        const interludeBottom = root.querySelector<HTMLElement>(
+          "[data-interlude-bottom]",
+        );
         if (interludeTop) {
-          interludeTop.style.willChange = "transform";
           gsap.fromTo(
             interludeTop,
-            { xPercent: desktop ? 5 : 2 },
+            { xPercent: desktop ? 4 : 2 },
             {
-              xPercent: desktop ? -28 : -20,
+              xPercent: desktop ? -24 : -16,
               ease: "none",
               scrollTrigger: {
                 trigger: interludeTop.parentElement,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 1.25,
+                scrub: 1.05,
               },
             },
           );
         }
         if (interludeBottom) {
-          interludeBottom.style.willChange = "transform";
           gsap.fromTo(
             interludeBottom,
-            { xPercent: desktop ? -26 : -18 },
+            { xPercent: desktop ? -22 : -14 },
             {
-              xPercent: desktop ? 6 : 2,
+              xPercent: desktop ? 5 : 2,
               ease: "none",
               scrollTrigger: {
                 trigger: interludeBottom.parentElement,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 1.25,
+                scrub: 1.05,
               },
             },
           );
@@ -426,11 +679,11 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
 
         if (desktop && interludeTop && interludeBottom) {
           const skewTop = gsap.quickTo(interludeTop, "skewX", {
-            duration: 0.75,
+            duration: 0.65,
             ease: "power3.out",
           });
           const skewBottom = gsap.quickTo(interludeBottom, "skewX", {
-            duration: 0.75,
+            duration: 0.65,
             ease: "power3.out",
           });
           let resetTimer = 0;
@@ -439,7 +692,7 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
             start: "top bottom",
             end: "bottom top",
             onUpdate: (self) => {
-              const v = Math.max(-4.5, Math.min(4.5, self.getVelocity() / 460));
+              const v = Math.max(-4.2, Math.min(4.2, self.getVelocity() / 460));
               skewTop(-v);
               skewBottom(v);
               window.clearTimeout(resetTimer);
@@ -452,386 +705,58 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
           cleanups.push(() => window.clearTimeout(resetTimer));
         }
 
-        // === DISTINCT PER-ELEMENT VARIED SIGNATURES (No monotonous uniform fade!) ===
-
-        // Signature A: Horizontal drifts (left / right alternating)
-        root.querySelectorAll<HTMLElement>('[data-motion="drift-left"]').forEach((el) => {
-          gsap.fromTo(
-            el,
-            { x: desktop ? -32 : -14, opacity: 0.2 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 96%",
-                end: "top 66%",
-                scrub: desktop ? 1.3 : 0.65,
-              },
-            },
-          );
-        });
-
-        root.querySelectorAll<HTMLElement>('[data-motion="drift-right"]').forEach((el) => {
-          gsap.fromTo(
-            el,
-            { x: desktop ? 32 : 14, opacity: 0.2 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 96%",
-                end: "top 66%",
-                scrub: desktop ? 1.3 : 0.65,
-              },
-            },
-          );
-        });
-
-        // Signature B: Wider editorial glides for Selected Works copy blocks
-        root.querySelectorAll<HTMLElement>('[data-motion="glide-left"]').forEach((el) => {
-          gsap.fromTo(
-            el,
-            { x: desktop ? -46 : -16, opacity: 0.18 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 96%",
-                end: "top 62%",
-                scrub: desktop ? 1.4 : 0.65,
-              },
-            },
-          );
-        });
-
-        root.querySelectorAll<HTMLElement>('[data-motion="glide-right"]').forEach((el) => {
-          gsap.fromTo(
-            el,
-            { x: desktop ? 46 : 16, opacity: 0.18 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 96%",
-                end: "top 62%",
-                scrub: desktop ? 1.4 : 0.65,
-              },
-            },
-          );
-        });
-
-        // Signature C: Quiet minimal archival fade (Certifications & calm anchors)
-        root.querySelectorAll<HTMLElement>('[data-motion="calm-fade"]').forEach((el) => {
-          gsap.fromTo(
-            el,
-            { opacity: 0.22 },
-            {
-              opacity: 1,
-              ease: "power1.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 97%",
-                end: "top 72%",
-                scrub: 1.1,
-              },
-            },
-          );
-        });
-
-        // Signature D: Aperture expansion on Selected Works & Beyond Code
-        if (desktop) {
-          root
-            .querySelectorAll<HTMLElement>("[data-aperture-section]")
-            .forEach((el) => {
-              gsap.fromTo(
-                el,
-                { clipPath: "inset(0% 6% 0% 6%)", scale: 0.955, y: 32 },
-                {
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  scale: 1,
-                  y: 0,
-                  transformOrigin: "center top",
-                  ease: "power2.out",
-                  scrollTrigger: {
-                    trigger: el,
-                    start: "top 98%",
-                    end: "top 30%",
-                    scrub: 1.4,
-                  },
-                },
-              );
-            });
-        }
-
-        // (Selected Works now drives its own pinned horizontal #091c1a -> #2c1810 transition)
-
-        // Signature F: 3-speed column drift parallax
-        if (desktop) {
-          root.querySelectorAll<HTMLElement>("[data-column-drift]").forEach((el) => {
-            const base = Number(el.dataset.columnDrift || "16");
-            const dist = Math.round(base * 2.2);
+        // 8. Animated architectural hairlines
+        root
+          .querySelectorAll<HTMLElement>("[data-reveal-rule], [data-skill-divider]")
+          .forEach((rule) => {
             gsap.fromTo(
-              el,
-              { y: dist },
+              rule,
+              { scaleX: 0, transformOrigin: "left center" },
               {
-                y: -dist,
-                ease: "none",
+                scaleX: 1,
+                ease: "power3.out",
                 scrollTrigger: {
-                  trigger: el,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 1.3,
+                  trigger: rule,
+                  start: "top 92%",
+                  end: "top 68%",
+                  scrub: 0.7,
                 },
               },
             );
           });
-        }
 
-        // Signature G: Word-by-word scrubbed reading illumination (About)
-        const readBlock = root.querySelector<HTMLElement>("[data-read-illuminate]");
-        if (readBlock && desktop) {
-          const words = readBlock.querySelectorAll<HTMLElement>("[data-read-word]");
-          if (words.length > 0) {
+        // 9. Progressive Experience vertical titanium spine + active milestone dots
+        root
+          .querySelectorAll<HTMLElement>("[data-experience-spine]")
+          .forEach((spine) => {
             gsap.fromTo(
-              words,
-              { opacity: 0.2 },
+              spine,
+              { scaleY: 0, transformOrigin: "top center" },
               {
-                opacity: 1,
-                stagger: 0.11,
+                scaleY: 1,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: readBlock,
-                  start: "top 88%",
-                  end: "bottom 42%",
-                  scrub: 1.25,
-                },
-              },
-            );
-          }
-        }
-
-        // Signature H: Serif letter-spacing & soft focus settle (Beyond Code quote)
-        root.querySelectorAll<HTMLElement>("[data-tracking-settle]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { letterSpacing: "0.045em", opacity: 0.25 },
-            {
-              letterSpacing: "-0.015em",
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 95%",
-                end: "top 64%",
-                scrub: desktop ? 1.45 : 0.7,
-              },
-            },
-          );
-        });
-
-        // Split-line masked heading glides
-        root.querySelectorAll<HTMLElement>("[data-split-line]").forEach((line) => {
-          gsap.fromTo(
-            line,
-            { yPercent: 100 },
-            {
-              yPercent: 0,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: line.parentElement ?? line,
-                start: "top 98%",
-                end: "top 68%",
-                scrub: desktop ? 1.3 : 0.65,
-              },
-            },
-          );
-        });
-
-        // Remaining generic scroll-reveal (kept subtle & slow)
-        root.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { y: desktop ? 32 : 18, opacity: 0.18 },
-            {
-              y: 0,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 98%",
-                end: "top 68%",
-                scrub: desktop ? 1.25 : 0.6,
-              },
-            },
-          );
-        });
-
-        // Hairline drafting rule draws (slow Swiss ink line!)
-        root.querySelectorAll<HTMLElement>("[data-draw-rule]").forEach((rule) => {
-          gsap.fromTo(
-            rule,
-            { scaleX: 0, transformOrigin: "left center" },
-            {
-              scaleX: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: rule,
-                start: "top 96%",
-                end: "top 64%",
-                scrub: 1.3,
-              },
-            },
-          );
-        });
-
-        // Expertise diagonal left-sweep wave
-        root.querySelectorAll<HTMLElement>("[data-stagger-group]").forEach((group) => {
-          const skills = group.querySelectorAll<HTMLElement>("[data-skill-sweep]");
-          if (skills.length > 0) {
-            gsap.fromTo(
-              skills,
-              { x: desktop ? -24 : -10, opacity: 0.2 },
-              {
-                x: 0,
-                opacity: 1,
-                stagger: 0.08,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: group,
-                  start: "top 96%",
-                  end: "top 54%",
-                  scrub: desktop ? 1.25 : 0.6,
-                },
-              },
-            );
-            return;
-          }
-
-          const items = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
-          if (items.length === 0) return;
-          gsap.fromTo(
-            items,
-            { y: desktop ? 24 : 12, opacity: 0.2 },
-            {
-              y: 0,
-              opacity: 1,
-              stagger: 0.08,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: group,
-                start: "top 96%",
-                end: "top 56%",
-                scrub: desktop ? 1.2 : 0.55,
-              },
-            },
-          );
-        });
-
-        // Signature I: 3-way directional shutter wipes on Patawi bags (left / up / right!)
-        root.querySelectorAll<HTMLElement>("[data-shutter-dir]").forEach((el) => {
-          const dir = el.dataset.shutterDir;
-          const startClip =
-            dir === "left"
-              ? "inset(0% 34% 0% 0%)"
-              : dir === "right"
-                ? "inset(0% 0% 0% 34%)"
-                : "inset(30% 0% 0% 0%)";
-
-          gsap.fromTo(
-            el,
-            { clipPath: startClip },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 97%",
-                end: "top 58%",
-                scrub: desktop ? 1.35 : 0.65,
-              },
-            },
-          );
-
-          const img = el.querySelector("img");
-          if (img && desktop) {
-            gsap.fromTo(
-              img,
-              { scale: 1.2 },
-              {
-                scale: 1.02,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top bottom",
-                  end: "bottom top",
+                  trigger: spine.parentElement,
+                  start: "top 76%",
+                  end: "bottom 52%",
                   scrub: 1.35,
                 },
               },
             );
-          }
-        });
-
-        // Counter-directional multi-layer parallax on Patawi packaging trio
-        if (desktop) {
-          root
-            .querySelectorAll<HTMLElement>("[data-parallax-depth]")
-            .forEach((el) => {
-              const shift = Number(el.dataset.parallaxDepth || "20") * 1.85;
-              gsap.fromTo(
-                el,
-                { y: -shift },
-                {
-                  y: shift,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: el.parentElement,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 1.25,
-                  },
-                },
-              );
-            });
-        }
-
-        // Progressive Experience vertical spine + dot bloom
-        const spine = root.querySelector<HTMLElement>("[data-experience-spine]");
-        if (spine) {
-          gsap.fromTo(
-            spine,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              transformOrigin: "top center",
-              ease: "none",
-              scrollTrigger: {
-                trigger: spine.parentElement,
-                start: "top 80%",
-                end: "bottom 50%",
-                scrub: 1.2,
-              },
-            },
-          );
-        }
-
-        root.querySelectorAll<HTMLElement>("[data-timeline-dot]").forEach((dot) => {
-          ScrollTrigger.create({
-            trigger: dot,
-            start: "top 68%",
-            onEnter: () => dot.setAttribute("data-active", "true"),
-            onLeaveBack: () => dot.setAttribute("data-active", "false"),
           });
-        });
 
-        // (Vecta inspector uses smooth CSS grid accordion inside horizontal slide)
+        root
+          .querySelectorAll<HTMLElement>("[data-timeline-entry]")
+          .forEach((entry) => {
+            const dot = entry.querySelector<HTMLElement>("[data-timeline-dot]");
+            if (!dot) return;
+            ScrollTrigger.create({
+              trigger: entry,
+              start: SCROLL_START.timeline,
+              onEnter: () => dot.setAttribute("data-active", "true"),
+              onLeaveBack: () => dot.setAttribute("data-active", "false"),
+            });
+          });
 
         return () => {
           cleanups.forEach((fn) => fn());
@@ -850,7 +775,7 @@ export function HomeMotionScope({ children }: { children: ReactNode }) {
 export function CaseStudyMotionScope({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
@@ -858,73 +783,69 @@ export function CaseStudyMotionScope({ children }: { children: ReactNode }) {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const heroLines = root.querySelectorAll<HTMLElement>("[data-hero-line]");
-      if (heroLines.length > 0) {
-        gsap.fromTo(
-          heroLines,
-          { yPercent: 112, rotation: 1.2 },
-          {
-            yPercent: 0,
-            rotation: 0,
-            duration: 1.25,
-            ease: "expo.out",
-            clearProps: "transform",
-          },
-        );
-      }
-
       const heroItems = root.querySelectorAll<HTMLElement>("[data-hero-reveal]");
-      if (heroItems.length > 0) {
-        gsap.fromTo(
-          heroItems,
-          { y: 24, opacity: 0 },
+
+      const tl = gsap.timeline();
+      if (heroLines.length > 0) {
+        tl.from(
+          heroLines,
           {
-            y: 0,
-            opacity: 1,
-            duration: 1.0,
-            delay: 0.18,
-            stagger: 0.08,
+            yPercent: 105,
+            opacity: 0,
+            duration: 0.9,
             ease: "expo.out",
             clearProps: "transform,opacity",
           },
+          0.05,
+        );
+      }
+      if (heroItems.length > 0) {
+        tl.from(
+          heroItems,
+          {
+            y: 18,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.07,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          0.16,
         );
       }
 
-      root.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((el, idx) => {
+      root.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { x: idx % 2 === 0 ? -18 : 18, opacity: 0.2 },
+          { y: 26, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            ease: "power2.out",
+            ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 97%",
-              end: "top 70%",
-              scrub: 1.25,
+              start: "top 92%",
+              end: "top 68%",
+              scrub: 0.65,
             },
           },
         );
       });
 
-      root.querySelectorAll<HTMLElement>("[data-shutter-reveal]").forEach((el, idx) => {
-        const startClip =
-          idx === 0
-            ? "inset(0% 30% 0% 0%)"
-            : idx === 2
-              ? "inset(0% 0% 0% 30%)"
-              : "inset(28% 0% 0% 0%)";
+      root.querySelectorAll<HTMLElement>("[data-shutter-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { clipPath: startClip },
+          { y: 28, opacity: 0, scale: 0.97 },
           {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "power2.out",
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 98%",
-              end: "top 60%",
-              scrub: 1.35,
+              start: "top 92%",
+              end: "top 66%",
+              scrub: 0.7,
             },
           },
         );

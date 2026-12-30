@@ -50,18 +50,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 px-4"
       >
         <div
-          className={`inline-flex items-center gap-2.5 rounded-full border border-[rgba(138,212,188,0.34)] bg-[#101312]/96 px-4 py-2.5 text-[13px] font-medium text-[#eef0ec] backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(0,0,0,0.62)] transition-[opacity,transform] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`inline-flex items-center gap-2.5 rounded-[10px] bg-[#121418] border border-transparent shadow-[0_0_0_1px_oklch(1_0_0/0.14),0_18px_40px_-14px_rgba(0,0,0,0.8)] px-4 py-2.5 text-[13px] font-medium text-[#f5f5f3] transition-[opacity,transform] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             visible && message
               ? "translate-y-0 opacity-100"
               : "translate-y-3 opacity-0"
           }`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-4 w-4 items-center justify-center rounded-full bg-[rgba(138,212,188,0.18)] text-[#8ad4bc]"
-          >
-            <Check className="h-3 w-3" strokeWidth={2.5} />
-          </span>
+          <Check className="h-4 w-4 text-[#c8cdd4]" strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
           <span className="whitespace-nowrap">{message ?? ""}</span>
         </div>
       </div>

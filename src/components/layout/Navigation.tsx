@@ -14,31 +14,20 @@ const navItems = [
   { id: "expertise", label: "Expertise", href: "/#expertise", num: "04" },
   { id: "experience", label: "Experience", href: "/#experience", num: "05" },
   { id: "contact", label: "Contact", href: "/#contact", num: "08" },
-];
+] as const;
 
-type BarTheme = "hero" | "light" | "dark" | "teal" | "espresso";
-
-const chapterMeta: Record<string, { num: string; label: string; dark: boolean }> = {
-  top: { num: "01", label: "Opening", dark: true },
-  about: { num: "02", label: "About", dark: false },
-  works: { num: "03", label: "Works", dark: true },
-  expertise: { num: "04", label: "Expertise", dark: false },
-  experience: { num: "05", label: "Experience", dark: false },
-  exploration: { num: "06", label: "Beyond Code", dark: true },
-  certifications: { num: "07", label: "Credentials", dark: false },
-  contact: { num: "08", label: "Contact", dark: true },
+const chapterMeta: Record<string, { num: string; label: string }> = {
+  top: { num: "01", label: "Opening" },
+  about: { num: "02", label: "About" },
+  works: { num: "03", label: "Works" },
+  expertise: { num: "04", label: "Expertise" },
+  experience: { num: "05", label: "Experience" },
+  exploration: { num: "06", label: "Beyond Code" },
+  certifications: { num: "07", label: "Credentials" },
+  contact: { num: "08", label: "Contact" },
 };
 
-const themeBarClasses: Record<Exclude<BarTheme, "hero">, string> = {
-  light:
-    "max-w-[1080px] h-[56px] rounded-[14px] bg-[#f6f7f3]/92 text-[#101312] backdrop-blur-xl border border-[rgba(16,19,18,0.12)] shadow-[0_10px_30px_-16px_rgba(16,19,18,0.18)]",
-  dark:
-    "max-w-[1080px] h-[56px] rounded-[14px] bg-[#101312]/96 text-[#eef0ec] backdrop-blur-xl border border-[rgba(238,240,236,0.14)] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.55)]",
-  teal:
-    "max-w-[1080px] h-[56px] rounded-[14px] bg-[#0a211e]/94 text-[#eef0ec] backdrop-blur-xl border border-[rgba(138,212,188,0.22)] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.52)]",
-  espresso:
-    "max-w-[1080px] h-[56px] rounded-[14px] bg-[#2c1810]/95 text-[#eef0ec] backdrop-blur-xl border border-[rgba(243,203,165,0.24)] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.55)]",
-};
+const navIdSet = new Set<string>(navItems.map((i) => i.id));
 
 export function Navigation() {
   const pathname = usePathname();
@@ -47,59 +36,29 @@ export function Navigation() {
 
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("top");
-  const [worksSubTheme, setWorksSubTheme] = useState<"teal" | "espresso">("teal");
+  const [worksSubLabel, setWorksSubLabel] = useState<"Vecta" | "Patawi">("Vecta");
   const [menuOpen, setMenuOpen] = useState(false);
+
   const progressRef = useRef<HTMLDivElement>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const [pillStyle, setPillStyle] = useState<{
-    left: number;
-    width: number;
-    visible: boolean;
-  }>({ left: 0, width: 0, visible: false });
+  const prevSectionRef = useRef("top");
+  const prevSubRef = useRef<"Vecta" | "Patawi">("Vecta");
+  const prevScrolledRef = useRef(false);
 
-  // Active nav highlight key (maps sub-chapters cleanly to parent nav items)
+  const [pillStyle, setPillStyle] = useState({
+    x: 0,
+    scaleX: 0,
+    visible: false,
+  });
+
   const activeNavId = !isHome
     ? isProject
       ? "works"
       : ""
-    : activeSection === "exploration"
-      ? "experience"
-      : activeSection === "certifications"
-        ? "contact"
-        : activeSection === "top"
-          ? ""
-          : activeSection;
-
-  const currentTheme: BarTheme = (() => {
-    if (!scrolled || menuOpen) return "hero";
-    if (!isHome) return "dark";
-    if (activeSection === "works") return worksSubTheme;
-    return chapterMeta[activeSection]?.dark === false ? "light" : "dark";
-  })();
-
-  const isLightBar = currentTheme === "light";
-  const isEspresso = currentTheme === "espresso";
-  const brandVariant =
-    currentTheme === "light"
-      ? "light"
-      : currentTheme === "teal"
-        ? "teal"
-        : currentTheme === "espresso"
-          ? "espresso"
-          : "dark";
-
-  const accentTextClass = isLightBar
-    ? "text-[#1c5e4e]"
-    : isEspresso
-      ? "text-[#f3cba5]"
-      : "text-[#8ad4bc]";
-
-  const accentBgClass = isLightBar
-    ? "bg-[#1c5e4e]"
-    : isEspresso
-      ? "bg-[#f3cba5]"
-      : "bg-[#8ad4bc]";
+    : navIdSet.has(activeSection)
+      ? activeSection
+      : "";
 
   const updatePill = useCallback(() => {
     const container = navContainerRef.current;
@@ -111,8 +70,8 @@ export function Navigation() {
     const cRect = container.getBoundingClientRect();
     const aRect = activeEl.getBoundingClientRect();
     setPillStyle({
-      left: aRect.left - cRect.left,
-      width: aRect.width,
+      x: aRect.left - cRect.left,
+      scaleX: cRect.width > 0 ? aRect.width / cRect.width : 0,
       visible: true,
     });
   }, [activeNavId]);
@@ -121,16 +80,19 @@ export function Navigation() {
     updatePill();
     window.addEventListener("resize", updatePill, { passive: true });
     return () => window.removeEventListener("resize", updatePill);
-  }, [updatePill, scrolled, currentTheme]);
+  }, [updatePill, scrolled]);
 
-  // Deterministic getBoundingClientRect() scroll-spy (immune to tall 280vh sticky tracks)
   useEffect(() => {
     const ids = Object.keys(chapterMeta);
     let rafId = 0;
 
     function updateScroll() {
       const y = window.scrollY;
-      setScrolled(y > 48);
+      const nextScrolled = y > 48;
+      if (nextScrolled !== prevScrolledRef.current) {
+        prevScrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
 
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
@@ -145,15 +107,16 @@ export function Navigation() {
           const el = document.getElementById(id);
           if (!el) continue;
           const rect = el.getBoundingClientRect();
-          if (rect.top <= probeY) {
-            matched = id;
-          }
+          if (rect.top <= probeY) matched = id;
           if (rect.top <= probeY && rect.bottom >= probeY) {
             matched = id;
             break;
           }
         }
-        setActiveSection(matched);
+        if (matched !== prevSectionRef.current) {
+          prevSectionRef.current = matched;
+          setActiveSection(matched);
+        }
 
         if (matched === "works") {
           const worksEl = document.getElementById("works");
@@ -161,10 +124,15 @@ export function Navigation() {
             const rect = worksEl.getBoundingClientRect();
             const scrollable = Math.max(1, rect.height - window.innerHeight);
             const prog = Math.min(1, Math.max(0, -rect.top / scrollable));
-            setWorksSubTheme(prog >= 0.48 ? "espresso" : "teal");
+            const nextSub: "Vecta" | "Patawi" = prog >= 0.46 ? "Patawi" : "Vecta";
+            if (nextSub !== prevSubRef.current) {
+              prevSubRef.current = nextSub;
+              setWorksSubLabel(nextSub);
+            }
           }
         }
-      } else {
+      } else if (prevSectionRef.current !== "works") {
+        prevSectionRef.current = "works";
         setActiveSection("works");
       }
 
@@ -172,9 +140,7 @@ export function Navigation() {
     }
 
     function onScroll() {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateScroll);
-      }
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
     }
 
     updateScroll();
@@ -189,110 +155,86 @@ export function Navigation() {
 
   useEffect(() => {
     setMenuOpen(false);
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
   }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
   const currentChapter = chapterMeta[activeSection] ?? chapterMeta.top;
+  const chapterDisplay = !isHome
+    ? pathname.includes("patawi")
+      ? "Patawi"
+      : pathname.includes("vecta")
+        ? "Vecta"
+        : "Case Study"
+    : activeSection === "works"
+      ? worksSubLabel
+      : currentChapter.label;
 
   return (
     <header
-      data-nav-bar
-      className={`fixed left-0 right-0 z-50 transition-[top,padding] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed left-0 right-0 z-50 transition-[top,padding] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled && !menuOpen ? "top-3 px-3 sm:px-6" : "top-0 px-0"
       }`}
     >
       <div
-        className={`relative mx-auto overflow-hidden transition-[max-width,height,border-radius,background-color,border-color,box-shadow,color] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          currentTheme !== "hero"
-            ? themeBarClasses[currentTheme]
+        className={`relative mx-auto overflow-hidden transition-[max-width,height,border-radius,background-color,box-shadow] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled && !menuOpen
+            ? "max-w-[1120px] h-[60px] rounded-[14px] nav-glass text-[#f5f5f3]"
             : menuOpen
-              ? "max-w-[1440px] h-[72px] rounded-none bg-[#101312] text-[#eef0ec] border-b border-[rgba(238,240,236,0.14)]"
-              : "max-w-[1440px] h-[72px] rounded-none bg-transparent text-[#eef0ec] border-b border-transparent"
+              ? "max-w-[1440px] h-[72px] rounded-none bg-[#08090a] text-[#f5f5f3] border-b border-[oklch(1_0_0/0.1)]"
+              : "max-w-[1440px] h-[72px] rounded-none bg-transparent text-[#f5f5f3] border-b border-transparent"
         }`}
       >
-        <div className="flex h-full items-center justify-between px-4 sm:px-5 lg:px-6">
-          {/* Custom monogram brand mark + compact live chapter context */}
+        <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-7">
           <div className="flex items-center gap-3.5 min-w-0">
             <TransitionLink
               href="/"
               transitionLabel="The Curious Builder"
-              className={`group btn-press inline-flex min-h-[40px] items-center gap-2.5 text-[14px] sm:text-[15px] font-semibold tracking-[-0.015em] whitespace-nowrap ${
-                isLightBar ? "text-[#101312]" : "text-[#eef0ec]"
-              }`}
+              className="group btn-press inline-flex min-h-[44px] items-center gap-2.5 text-[14px] sm:text-[15px] font-semibold tracking-[-0.015em] text-[#f5f5f3] whitespace-nowrap"
             >
               <BrandMark
                 size={26}
-                variant={brandVariant}
-                className="transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:-rotate-3"
+                className="transition-transform duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover:-rotate-3"
               />
-              <RollingText label={profile.brand} accentClass={accentTextClass} />
+              <RollingText label={profile.brand} accentClass="text-[#c8cdd4]" />
             </TransitionLink>
 
-            {isHome && scrolled && !menuOpen && (
+            {scrolled && !menuOpen && (
               <span
                 aria-hidden="true"
-                className={`hidden lg:inline-flex items-center gap-2 border-l pl-3.5 font-mono text-[11.5px] tabular-nums transition-colors duration-[260ms] ${
-                  isLightBar
-                    ? "border-[rgba(16,19,18,0.14)] text-[#1c5e4e]"
-                    : isEspresso
-                      ? "border-[rgba(243,203,165,0.2)] text-[#f3cba5]"
-                      : "border-[rgba(238,240,236,0.16)] text-[#8ad4bc]"
-                }`}
+                className="hidden lg:inline-flex items-center gap-2 border-l border-[rgba(200,205,212,0.16)] pl-3.5 font-mono text-[12px] tabular-nums text-[#c8cdd4]"
               >
                 <span>{currentChapter.num}</span>
-                <span className="font-sans text-[12px] font-medium tracking-[0.01em] opacity-85">
-                  {activeSection === "works"
-                    ? worksSubTheme === "espresso"
-                      ? "Patawi"
-                      : "Vecta"
-                    : currentChapter.label}
+                <span className="font-sans text-[12px] font-medium text-[#9299a3]">
+                  {chapterDisplay}
                 </span>
               </span>
             )}
           </div>
 
-          {/* Desktop nav with recessed subtle tray & smooth sliding pill */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center"
-          >
+          {/* Desktop nav with GPU transform-only Chalk White pill */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center">
             <div
               ref={navContainerRef}
-              className={`relative flex items-center gap-0.5 rounded-[10px] p-1 transition-colors duration-[300ms] ${
-                currentTheme === "hero"
-                  ? "bg-transparent"
-                  : isLightBar
-                    ? "bg-[rgba(16,19,18,0.045)]"
-                    : isEspresso
-                      ? "bg-[rgba(243,203,165,0.08)]"
-                      : "bg-[rgba(238,240,236,0.06)]"
+              className={`relative flex items-center gap-0.5 rounded-[10px] p-1 transition-colors duration-[280ms] ${
+                scrolled
+                  ? "bg-[oklch(1_0_0/0.045)]"
+                  : "bg-transparent"
               }`}
             >
+              {/* Concentric inner pill: outer 10px - 4px padding = 6px */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-0 top-1 bottom-1 rounded-[7px] transition-[transform,width,opacity,background-color] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isLightBar
-                    ? "bg-[#101312]"
-                    : isEspresso
-                      ? "bg-[#f3cba5]"
-                      : "bg-[#eef0ec]"
-                }`}
+                className="pointer-events-none absolute left-0 right-0 top-1 bottom-1 origin-left rounded-[6px] bg-[#f5f5f3] transition-[transform,opacity] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{
-                  transform: `translateX(${pillStyle.left}px)`,
-                  width: `${pillStyle.width}px`,
+                  transform: `translateX(${pillStyle.x}px) scaleX(${pillStyle.scaleX})`,
                   opacity: pillStyle.visible ? 1 : 0,
                 }}
               />
@@ -305,18 +247,10 @@ export function Navigation() {
                     href={item.href}
                     transitionLabel="The Curious Builder"
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative z-10 inline-flex min-h-[34px] items-center rounded-[7px] px-3.5 text-[13px] font-medium transition-colors duration-[220ms] ${
+                    className={`relative z-10 inline-flex min-h-[38px] items-center rounded-[7px] px-3.5 text-[13.5px] font-medium transition-colors duration-[200ms] ${
                       isActive
-                        ? isLightBar
-                          ? "text-[#eef0ec]"
-                          : isEspresso
-                            ? "text-[#2c1810]"
-                            : "text-[#101312]"
-                        : isLightBar
-                          ? "text-[#444c47] hover:text-[#101312]"
-                          : isEspresso
-                            ? "text-[#e0c6ad] hover:text-[#eef0ec]"
-                            : "text-[#b2b8b3] hover:text-[#eef0ec]"
+                        ? "text-[#08090a]"
+                        : "text-[#9299a3] hover:text-[#f5f5f3]"
                     }`}
                   >
                     <span
@@ -327,15 +261,7 @@ export function Navigation() {
                     >
                       <RollingText
                         label={item.label}
-                        accentClass={
-                          isActive
-                            ? isLightBar
-                              ? "text-[#8ad4bc]"
-                              : isEspresso
-                                ? "text-[#2c1810]"
-                                : "text-[#1c5e4e]"
-                            : accentTextClass
-                        }
+                        accentClass={isActive ? "text-[#08090a]" : "text-[#f5f5f3]"}
                       />
                     </span>
                   </TransitionLink>
@@ -344,14 +270,10 @@ export function Navigation() {
             </div>
           </nav>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile menu button (>= 44x44px) */}
           <button
             type="button"
-            className={`btn-press inline-flex md:hidden min-h-[42px] min-w-[42px] items-center justify-center rounded-[9px] ${
-              isLightBar
-                ? "text-[#101312] hover:bg-[rgba(16,19,18,0.06)]"
-                : "text-[#eef0ec] hover:bg-[rgba(238,240,236,0.08)]"
-            }`}
+            className="btn-press inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] text-[#f5f5f3] hover:bg-[rgba(200,205,212,0.08)]"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -372,48 +294,43 @@ export function Navigation() {
           </button>
         </div>
 
-        {/* Hairline reading progress rail clipped inside rounded bar */}
+        {/* Reading progress titanium hairline clipped inside bar */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-transparent"
         >
           <div
             ref={progressRef}
-            className={`h-full origin-left transition-colors duration-[300ms] ${accentBgClass}`}
+            className="h-full origin-left bg-[#c8cdd4]"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
       </div>
 
-      {/* Mobile Full-Height Editorial Drawer */}
       {menuOpen && (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="drawer-enter md:hidden min-h-[calc(100svh-72px)] bg-[#101312] px-6 py-10 flex flex-col justify-between"
+          className="drawer-enter md:hidden min-h-[calc(100svh-72px)] overflow-y-auto overscroll-contain bg-[#08090a] px-6 py-10 flex flex-col justify-between"
         >
-          <ul className="border-t border-[rgba(238,240,236,0.14)]">
-            {navItems.map((item, idx) => {
+          <ul className="border-t border-[rgba(200,205,212,0.14)]">
+            {navItems.map((item) => {
               const isActive = activeNavId === item.id;
               return (
-                <li
-                  key={item.id}
-                  style={{ animationDelay: `${idx * 45}ms` }}
-                  className="drawer-item"
-                >
+                <li key={item.id}>
                   <TransitionLink
                     href={item.href}
                     transitionLabel="The Curious Builder"
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`flex min-h-[64px] items-center justify-between border-b border-[rgba(238,240,236,0.12)] px-1 text-2xl font-bold tracking-[-0.02em] transition-colors duration-[180ms] ${
+                    className={`flex min-h-[60px] items-center justify-between border-b border-[rgba(200,205,212,0.12)] px-1 text-2xl font-bold tracking-[-0.02em] transition-colors duration-[180ms] ${
                       isActive
-                        ? "text-[#8ad4bc]"
-                        : "text-[#eef0ec] hover:text-[#8ad4bc]"
+                        ? "text-[#f5f5f3]"
+                        : "text-[#9299a3] hover:text-[#f5f5f3]"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-[12px] font-medium tabular-nums text-[#8f9891]">
+                    <span className="font-mono text-[12px] font-medium tabular-nums text-[#c8cdd4]">
                       {item.num}
                     </span>
                   </TransitionLink>
@@ -422,19 +339,19 @@ export function Navigation() {
             })}
           </ul>
 
-          <div className="space-y-4 pt-8 border-t border-[rgba(238,240,236,0.12)]">
+          <div className="space-y-4 pt-8 border-t border-[rgba(200,205,212,0.12)]">
             <a
               href={`mailto:${profile.email}`}
-              className="block text-[15px] font-medium text-[#8ad4bc] break-all"
+              className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#c8cdd4] break-all"
             >
               {profile.email}
             </a>
-            <div className="flex items-center gap-6 text-sm text-[#b2b8b3]">
+            <div className="flex items-center gap-6 text-sm text-[#9299a3]">
               <a
                 href={profile.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#eef0ec]"
+                className="inline-flex min-h-[44px] items-center gap-1 hover:text-[#f5f5f3]"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -443,7 +360,7 @@ export function Navigation() {
                 href={profile.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#eef0ec]"
+                className="inline-flex min-h-[44px] items-center gap-1 hover:text-[#f5f5f3]"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

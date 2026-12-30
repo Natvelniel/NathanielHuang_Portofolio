@@ -6,12 +6,12 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/layout/Navigation";
-import { ChapterRail } from "@/components/layout/ChapterRail";
 import { Footer } from "@/components/layout/Footer";
-import { RouteTransitionProvider } from "@/components/ui/RouteTransitionProvider";
-import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import { CursorRing } from "@/components/ui/CursorRing";
+import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
+import { RouteTransitionProvider } from "@/components/ui/RouteTransitionProvider";
+import { LivingCanvas } from "@/components/ui/LivingCanvas";
+import { ViewfinderRail } from "@/components/ui/ViewfinderRail";
 
 const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -76,21 +76,17 @@ export default function RootLayout({
       lang="en"
       className={`${schibstedGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-basalt text-ink-light">
-        <noscript>
-          <style>{`[data-hero-plate-img]{opacity:1!important;transform:none!important;filter:none!important;}[data-hero-veil]{display:none!important;}`}</style>
-        </noscript>
+      <body className="min-h-screen flex flex-col bg-[#08090a] text-[#f5f5f3]">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <div className="grain-overlay" aria-hidden="true" />
+        <LivingCanvas />
         <ToastProvider>
           <SmoothScrollProvider>
             <RouteTransitionProvider>
-              <CursorRing />
+              <ViewfinderRail />
               <Navigation />
-              <ChapterRail />
-              <main id="main-content" className="flex-1">
+              <main id="main-content" className="relative z-10 flex-1">
                 {children}
               </main>
               <Footer />
